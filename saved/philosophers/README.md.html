@@ -1,0 +1,232 @@
+<div id="file" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">🍽️ Philosophers: Bir Senkronizasyon Senfonisi 🧠</h1><a id="user-content-️-philosophers-bir-senkronizasyon-senfonisi-" class="anchor" aria-label="Permalink: 🍽️ Philosophers: Bir Senkronizasyon Senfonisi 🧠" href="#️-philosophers-bir-senkronizasyon-senfonisi-"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="https://en.wikipedia.org/wiki/C_(programming_language)" rel="nofollow"><img src="https://camo.githubusercontent.com/5bcf5582bf9dc6b3712ee228de00dce54815b6670ccca55312caa2d86c6f2c4a/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f44696c2d432d3030353939432e7376673f7374796c653d666f722d7468652d6261646765266c6f676f3d63" alt="Dil" data-canonical-src="https://img.shields.io/badge/Dil-C-00599C.svg?style=for-the-badge&amp;logo=c" style="max-width: 100%;"></a>
+<a href="https://www.42kocaeli.com.tr" rel="nofollow"><img src="https://camo.githubusercontent.com/61159fdcfbf672000f128c79720717866c150f4993881dd57ce8a9a9742f2373/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4f6b756c2d34322532304b6f6361656c692d3030303030302e7376673f7374796c653d666f722d7468652d6261646765266c6f676f3d3432" alt="Okul" data-canonical-src="https://img.shields.io/badge/Okul-42%20Kocaeli-000000.svg?style=for-the-badge&amp;logo=42" style="max-width: 100%;"></a>
+<a href="https://github.com/42school/norminette/blob/master/pdf/tr.norm.pdf"><img src="https://camo.githubusercontent.com/3fbf51aec1e15545b2d35edcfa604a28f5f7eaf8019e1aad61f70b8c79137483/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4e6f726d2d76342d3432423630302e7376673f7374796c653d666f722d7468652d6261646765" alt="Norm" data-canonical-src="https://img.shields.io/badge/Norm-v4-42B600.svg?style=for-the-badge" style="max-width: 100%;"></a></p>
+<p dir="auto">Bu proje, <a href="https://www.42kocaeli.com.tr" rel="nofollow">42 Okulları</a> müfredatının bir parçası olarak geliştirilmiştir. Bilgisayar bilimlerinin klasikleşmiş senkronizasyon problemlerinden biri olan <strong>Yemek Yiyen Filozoflar</strong> probleminin C dilinde, <code>pthreads</code> (POSIX threads) kütüphanesi kullanılarak çözüldüğü bir simülasyondur. Amaç, filozofların açlıktan ölme (starvation) veya sonsuz bir kilitlenmeye (deadlock) girme tehlikesi olmadan nasıl senkronize bir şekilde yemek yiyebileceklerini göstermektir.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">📜 Problem: Felsefi Bir İkilem Masada Çözülüyor</h2><a id="user-content--problem-felsefi-bir-i̇kilem-masada-çözülüyor" class="anchor" aria-label="Permalink: 📜 Problem: Felsefi Bir İkilem Masada Çözülüyor" href="#-problem-felsefi-bir-i̇kilem-masada-çözülüyor"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">N filozof, dairesel bir masa etrafında oturmuş, ya derin düşüncelere dalmış ya da acıkmışlardır. Her filozofun yemek yiyebilmesi için hem solundaki hem de sağındaki çatalı alması gerekir. Ancak masada, her iki filozof arasında bir tane olmak üzere toplam N adet çatal bulunur. Bu durum, kaynak paylaşımı ve senkronizasyonun kritik olduğu bir senaryo yaratır.</p>
+<p dir="auto"><strong>Karşılaşılan Temel Zorluklar:</strong></p>
+<ul dir="auto">
+<li>🌀 <strong>Deadlock (Kilitlenme):</strong> Her filozofun aynı anda sol (veya sağ) çatalı alıp diğerini beklemesi sonucu kimsenin ilerleyemediği durum.</li>
+<li>⏳ <strong>Starvation (Aç Kalma):</strong> Bir veya daha fazla filozofun, kaynaklara (çatallara) adil bir şekilde erişemeyip sürekli aç kalması.</li>
+<li>🤝 <strong>Kaynak Yarışması (Race Condition):</strong> Paylaşılan kaynaklara (çatallar, durum bilgileri) eş zamanlı erişimden kaynaklanabilecek tutarsızlıklar.</li>
+</ul>
+<p dir="auto">Bu proje, bu zorlukların üstesinden gelmek için dikkatli bir senkronizasyon stratejisi ve mutex kullanımını sergiler.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">✨ Projenin Parlayan Özellikleri</h2><a id="user-content--projenin-parlayan-özellikleri" class="anchor" aria-label="Permalink: ✨ Projenin Parlayan Özellikleri" href="#-projenin-parlayan-özellikleri"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>🧵 Multithreading ile Eş Zamanlılık:</strong> Her bir filozof, kendi yaşam döngüsünü ayrı bir iş parçacığında (thread) sürdürür.</li>
+<li><strong>🔒 Mutex ile Güvenli Kaynak Erişimi:</strong> Çatallar ve paylaşılan simülasyon verileri, <code>pthread_mutex_t</code> kullanılarak kilitlenir, böylece veri bütünlüğü ve tutarlılık sağlanır.</li>
+<li><strong>🚦 Deadlock Önleme Stratejisi:</strong> Filozofların çatal alma sırasına getirilen bir düzen (bu projede filozof ID'sinin çift/tek olmasına göre çatal alma önceliği değiştirilerek döngüsel bekleme engellenmeye çalışılır) ile kilitlenme riski minimize edilir.</li>
+<li><strong>⏱️ Hassas Zaman Yönetimi:</strong> <code>gettimeofday</code> ile milisaniye hassasiyetinde zaman takibi ve <code>usleep</code> ile kontrollü beklemeler sayesinde filozofların eylemleri (yemek, uyuma, ölme süresi) doğru bir şekilde simüle edilir.</li>
+<li><strong>🔧 Esnek Simülasyon Parametreleri:</strong> Filozof sayısı, yaşam süresi (<code>time_to_die</code>), yemek yeme süresi (<code>time_to_eat</code>), uyuma süresi (<code>time_to_sleep</code>) ve opsiyonel olarak her filozofun yemesi gereken minimum yemek sayısı (<code>number_of_times_each_philosopher_must_eat</code>) program çalıştırılırken argüman olarak verilebilir.</li>
+<li><strong>📢 Anlık Durum Raporlaması:</strong> Her filozofun önemli eylemleri (çatal aldı, yemek yiyor, uyuyor, düşünüyor, öldü) zaman damgasıyla birlikte standart çıktıya yazdırılır, böylece simülasyonun akışı kolayca takip edilebilir.</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">⚙️ Kurulum ve Derleme Süreci</h2><a id="user-content-️-kurulum-ve-derleme-süreci" class="anchor" aria-label="Permalink: ⚙️ Kurulum ve Derleme Süreci" href="#️-kurulum-ve-derleme-süreci"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Projenizi hayata geçirmek için sisteminizde <code>gcc</code> (GNU Compiler Collection) ve <code>pthreads</code> kütüphanesinin kurulu olması gerekmektedir.</p>
+<ol dir="auto">
+<li>
+<p dir="auto"><strong>Projeyi Klonlayın:</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone git@github.com:ehabesdev/philosophers.git philo
+cd philo"><pre>git clone git@github.com:ehabesdev/philosophers.git philo
+<span class="pl-c1">cd</span> philo</pre></div>
+</li>
+<li>
+<p dir="auto"><strong>Derleme:</strong>
+Aşağıdaki komutla derleyebilirsiniz:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="make"><pre>make</pre></div>
+</li>
+</ol>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">🚀 Simülasyonu Başlatma</h2><a id="user-content--simülasyonu-başlatma" class="anchor" aria-label="Permalink: 🚀 Simülasyonu Başlatma" href="#-simülasyonu-başlatma"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Derlenen <code>philo</code> programını aşağıdaki formatta komut satırı argümanlarıyla çalıştırın:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./philo &lt;filozof_sayisi&gt; &lt;olum_suresi_ms&gt; &lt;yemek_suresi_ms&gt; &lt;uyuma_suresi_ms&gt; [hedef_yemek_sayisi]"><pre>./philo <span class="pl-k">&lt;</span>filozof_sayisi<span class="pl-k">&gt;</span> <span class="pl-k">&lt;</span>olum_suresi_ms<span class="pl-k">&gt;</span> <span class="pl-k">&lt;</span>yemek_suresi_ms<span class="pl-k">&gt;</span> <span class="pl-k">&lt;</span>uyuma_suresi_ms<span class="pl-k">&gt;</span> [hedef_yemek_sayisi]</pre></div>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">⚙️ Argümanların Detayları</h2><a id="user-content-️-argümanların-detayları" class="anchor" aria-label="Permalink: ⚙️ Argümanların Detayları" href="#️-argümanların-detayları"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Programınız, simülasyonun davranışını belirleyen komut satırı argümanları ile çalışır. Bu argümanların doğru ve beklenen formatta girilmesi, simülasyonun sağlıklı bir şekilde başlaması için kritik öneme sahiptir.</p>
+<ul dir="auto">
+<li>
+<p dir="auto"><code>number_of_philosophers</code> (Filozof Sayısı)</p>
+<ul dir="auto">
+<li>
+<strong>Açıklama:</strong> Simülasyondaki toplam filozof sayısını ve dolayısıyla masadaki toplam çatal sayısını belirtir.</li>
+<li>
+<strong>Veri Tipi:</strong> Pozitif bir tam sayı (<math-renderer class="js-inline-math" style="display: inline-block" data-run-id="6a3e29a3e8dd65d2a25d6f87c5158ad9">$N &amp;gt; 0$</math-renderer>).</li>
+<li>
+<strong>Kısıtlamalar:</strong> Mantıksal olarak en az 1 filozof olmalıdır. Tek bir filozof olması durumu özel olarak ele alınır (çatal alamayacağı için açlıktan ölecektir). Projeniz, genellikle 200'den fazla filozof için test edilmeyebilir veya kaynak limitlerine takılabilir, ancak bu proje özelindeki bir üst sınıra bağlıdır.</li>
+<li>
+<strong>Örnek:</strong> <code>5</code> (5 filozoflu bir simülasyon)</li>
+</ul>
+</li>
+<li>
+<p dir="auto"><code>time_to_die</code> (Ölüm Süresi - Milisaniye)</p>
+<ul dir="auto">
+<li>
+<strong>Açıklama:</strong> Bir filozofun son yemeğini yediği andan itibaren veya simülasyonun başlangıcından itibaren ne kadar süre (milisaniye cinsinden) aç kalabileceğini belirler. Eğer bir filozof bu süre zarfında tekrar yemek yiyemezse, "ölür" ve simülasyon sonlanır.</li>
+<li>
+<strong>Veri Tipi:</strong> Negatif olmayan bir tam sayı (milisaniye).</li>
+<li>
+<strong>Kısıtlamalar:</strong> Genellikle pozitif bir değer olması beklenir. <code>0</code> verilmesi durumunda filozoflar anında ölebilir.</li>
+<li>
+<strong>Örnek:</strong> <code>800</code> (bir filozofun açlıktan ölmesi için 800 milisaniye)</li>
+</ul>
+</li>
+<li>
+<p dir="auto"><code>time_to_eat</code> (Yemek Yeme Süresi - Milisaniye)</p>
+<ul dir="auto">
+<li>
+<strong>Açıklama:</strong> Bir filozofun, her iki çatalı da aldıktan sonra yemek yemesi için harcadığı süreyi (milisaniye cinsinden) belirtir. Bu süre boyunca filozof, çatalları meşgul eder.</li>
+<li>
+<strong>Veri Tipi:</strong> Negatif olmayan bir tam sayı (milisaniye).</li>
+<li>
+<strong>Kısıtlamalar:</strong> Genellikle pozitif bir değer olması beklenir. <code>0</code> verilmesi durumunda yemek yeme anlık gerçekleşir.</li>
+<li>
+<strong>Örnek:</strong> <code>200</code> (bir filozofun yemek yemesi 200 milisaniye sürer)</li>
+</ul>
+</li>
+<li>
+<p dir="auto"><code>time_to_sleep</code> (Uyuma Süresi - Milisaniye)</p>
+<ul dir="auto">
+<li>
+<strong>Açıklama:</strong> Bir filozofun, yemeğini bitirip çatallarını bıraktıktan sonra uyuması için harcadığı süreyi (milisaniye cinsinden) belirtir.</li>
+<li>
+<strong>Veri Tipi:</strong> Negatif olmayan bir tam sayı (milisaniye).</li>
+<li>
+<strong>Kısıtlamalar:</strong> Genellikle pozitif bir değer olması beklenir. <code>0</code> verilmesi durumunda uyuma anlık gerçekleşir.</li>
+<li>
+<strong>Örnek:</strong> <code>200</code> (bir filozofun uyuması 200 milisaniye sürer)</li>
+</ul>
+</li>
+<li>
+<p dir="auto"><code>[number_of_times_each_philosopher_must_eat]</code> (Hedef Yemek Sayısı - Opsiyonel)</p>
+<ul dir="auto">
+<li>
+<strong>Açıklama:</strong> Bu, isteğe bağlı bir argümandır. Eğer bu argüman verilirse, simülasyon, tüm filozoflar en az bu sayıda yemek yediğinde "başarıyla" tamamlanmış sayılır ve sonlanır. Eğer bir filozof bu hedefe ulaşamadan <code>time_to_die</code> süresi geçerse, yine ölür ve simülasyon sonlanır.</li>
+<li>
+<strong>Veri Tipi:</strong> Pozitif bir tam sayı.</li>
+<li>
+<strong>Kısıtlamalar:</strong> Eğer verilirse, pozitif bir değer olmalıdır.</li>
+<li>
+<strong>Örnek:</strong> <code>7</code> (her filozofun simülasyonun başarıyla bitmesi için en az 7 kez yemek yemesi gerekir)</li>
+<li>
+<strong>Not:</strong> Bu argüman verilmezse, simülasyon yalnızca bir filozof öldüğünde sonlanır.</li>
+</ul>
+</li>
+</ul>
+<p dir="auto">Tüm zaman argümanları (<code>time_to_die</code>, <code>time_to_eat</code>, <code>time_to_sleep</code>) milisaniye (ms) cinsinden ifade edilir. Argümanların geçerliliği (örneğin, sayısal olup olmadıkları, pozitif olup olmadıkları) programınızın <code>args.c</code> veya benzeri bir modülünde kontrol edilmelidir. Hatalı argüman girişlerinde programınızın kullanıcıyı bilgilendiren bir hata mesajı verip sonlanması beklenir.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">✨ Örnek Kullanımlar</h3><a id="user-content--örnek-kullanımlar" class="anchor" aria-label="Permalink: ✨ Örnek Kullanımlar" href="#-örnek-kullanımlar"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Aşağıda, programınızı farklı senaryolarla nasıl çalıştırabileceğinize dair birkaç örnek bulunmaktadır:</p>
+<ol dir="auto">
+<li>
+<p dir="auto"><strong>Temel Senaryo (Yemek Hedefi Olmadan):</strong></p>
+<ul dir="auto">
+<li><strong>Açıklama:</strong> 5 filozofun bulunduğu, her birinin ölmek için 800ms, yemek yemek için 200ms ve uyumak için 200ms süresinin olduğu bir simülasyon. Opsiyonel yemek sayısı hedefi belirtilmediği için simülasyon bir filozof ölene kadar devam eder.</li>
+<li><strong>Parametreler:</strong>
+<ul dir="auto">
+<li>Filozof Sayısı: <code>5</code></li>
+<li>Ölüm Süresi: <code>800</code> ms</li>
+<li>Yemek Yeme Süresi: <code>200</code> ms</li>
+<li>Uyuma Süresi: <code>200</code> ms</li>
+</ul>
+</li>
+<li><strong>Komut:</strong>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./philo 5 800 200 200"><pre>./philo 5 800 200 200</pre></div>
+</li>
+</ul>
+</li>
+<li>
+<p dir="auto"><strong>Yemek Hedefli Senaryo:</strong></p>
+<ul dir="auto">
+<li><strong>Açıklama:</strong> 4 filozofun bulunduğu, her birinin ölmek için 410ms, yemek yemek için 200ms ve uyumak için 200ms süresinin olduğu bir simülasyon. Ek olarak, her filozofun simülasyonun başarıyla tamamlanması için en az 7 kez yemek yemesi gerekmektedir.</li>
+<li><strong>Parametreler:</strong>
+<ul dir="auto">
+<li>Filozof Sayısı: <code>4</code></li>
+<li>Ölüm Süresi: <code>410</code> ms</li>
+<li>Yemek Yeme Süresi: <code>200</code> ms</li>
+<li>Uyuma Süresi: <code>200</code> ms</li>
+<li>Hedef Yemek Sayısı: <code>7</code></li>
+</ul>
+</li>
+<li><strong>Komut:</strong>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./philo 4 410 200 200 7"><pre>./philo 4 410 200 200 7</pre></div>
+</li>
+</ul>
+</li>
+<li>
+<p dir="auto"><strong>Tek Filozof Senaryosu (Kenar Durum Testi):</strong></p>
+<ul dir="auto">
+<li><strong>Açıklama:</strong> Sadece 1 filozofun bulunduğu özel bir durum. Bu senaryoda, filozofun ikinci bir çatalı alması mümkün olmayacağından, <code>time_to_die</code> süresi sonunda açlıktan ölmesi beklenir. Bu, programın bu tür kenar durumları doğru yönetip yönetmediğini test etmek için önemlidir.</li>
+<li><strong>Parametreler:</strong>
+<ul dir="auto">
+<li>Filozof Sayısı: <code>1</code></li>
+<li>Ölüm Süresi: <code>800</code> ms</li>
+<li>Yemek Yeme Süresi: <code>200</code> ms</li>
+<li>Uyuma Süresi: <code>200</code> ms</li>
+</ul>
+</li>
+<li><strong>Komut:</strong>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./philo 1 800 200 200"><pre>./philo 1 800 200 200</pre></div>
+</li>
+</ul>
+</li>
+</ol>
+<p dir="auto">Bu örnekler, programınızın temel işlevselliğini ve farklı parametre kombinasyonlarına nasıl tepki verdiğini göstermeye yardımcı olur. Kendi test senaryolarınızı oluşturarak programınızı daha kapsamlı bir şekilde değerlendirebilirsiniz.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">📁 Proje Dosya Yapısı ve İçerikleri</h2><a id="user-content--proje-dosya-yapısı-ve-i̇çerikleri" class="anchor" aria-label="Permalink: 📁 Proje Dosya Yapısı ve İçerikleri" href="#-proje-dosya-yapısı-ve-i̇çerikleri"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Proje, modüler bir yaklaşımla organize edilmiştir. Temel yapısı şu şekildedir:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="philo/
+├── include/
+│   └── philo.h         # 🌟 Ana başlık dosyası: Tüm yapılar, sabitler ve fonksiyon prototipleri
+├── src/
+│   ├── philo.c         # 🏁 main(): Simülasyonun orkestrasyonu
+│   ├── args.c          # 📥 Argümanların parse edilmesi ve doğrulanması
+│   ├── init.c          # 🌱 Simülasyon verilerinin (filozoflar, mutexler) hazırlanması
+│   ├── actions.c       # 🍴 Filozof eylemleri: çatal al, ye, uyu, düşün
+│   ├── philo_routine.c # 🔄 Her filozofun bireysel yaşam döngüsü (thread fonksiyonu)
+│   ├── monitoring.c    # 👀 Simülasyonun genel durumunu izleme (ölüm kontrolü, yemek hedefi)
+│   ├── simulation.c    # 🚀 Thread'lerin oluşturulması ve sonlanmalarının beklenmesi
+│   ├── status_utils.c  # ✍️ Durum mesajlarının formatlanıp yazdırılması, stop bayrağı kontrolü
+│   ├── time_utils.c    # ⏳ Zamanla ilgili hassas yardımcı fonksiyonlar
+│   ├── utils.c         # 🛠️ Genel yardımcı fonksiyonlar (hata yönetimi, ft_atoi_check)
+│   └── cleanup.c       # 🧹 Simülasyon sonrası kaynakların (bellek, mutexler) temizlenmesi
+└── Makefile            # 🔨 Derleme scripti"><pre lang="text" class="notranslate"><code>philo/
+├── include/
+│   └── philo.h         # 🌟 Ana başlık dosyası: Tüm yapılar, sabitler ve fonksiyon prototipleri
+├── src/
+│   ├── philo.c         # 🏁 main(): Simülasyonun orkestrasyonu
+│   ├── args.c          # 📥 Argümanların parse edilmesi ve doğrulanması
+│   ├── init.c          # 🌱 Simülasyon verilerinin (filozoflar, mutexler) hazırlanması
+│   ├── actions.c       # 🍴 Filozof eylemleri: çatal al, ye, uyu, düşün
+│   ├── philo_routine.c # 🔄 Her filozofun bireysel yaşam döngüsü (thread fonksiyonu)
+│   ├── monitoring.c    # 👀 Simülasyonun genel durumunu izleme (ölüm kontrolü, yemek hedefi)
+│   ├── simulation.c    # 🚀 Thread'lerin oluşturulması ve sonlanmalarının beklenmesi
+│   ├── status_utils.c  # ✍️ Durum mesajlarının formatlanıp yazdırılması, stop bayrağı kontrolü
+│   ├── time_utils.c    # ⏳ Zamanla ilgili hassas yardımcı fonksiyonlar
+│   ├── utils.c         # 🛠️ Genel yardımcı fonksiyonlar (hata yönetimi, ft_atoi_check)
+│   └── cleanup.c       # 🧹 Simülasyon sonrası kaynakların (bellek, mutexler) temizlenmesi
+└── Makefile            # 🔨 Derleme scripti
+</code></pre></div>
+<p dir="auto">Her bir .c dosyası, problemin belirli bir yönünü ele alarak kodun okunabilirliğini ve bakımını kolaylaştırır.
+philo.h ise tüm bu parçaları bir araya getiren merkezi bir başlık dosyasıdır.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">🙏 Teşekkürler</h2><a id="user-content--teşekkürler" class="anchor" aria-label="Permalink: 🙏 Teşekkürler" href="#-teşekkürler"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Bu projeyi incelediğiniz ve zaman ayırdığınız için teşekkür ederim! Umarım "Yemek Yiyen Filozoflar" probleminin bu C implementasyonu, eş zamanlılık ve senkronizasyon konularını anlamanıza yardımcı olmuştur.</p>
+<p dir="auto">Eğer bir 42 öğrencisiyseniz, bu projenin zorlukları ve öğrenme süreci hakkında sizinle de sohbet etmekten mutluluk duyarım. Başarıya giden yolda karşılaşılan her problem, yeni bir öğrenme fırsatıdır!</p>
+<p dir="auto"><strong>Özel Teşekkürler:</strong></p>
+<ul dir="auto">
+<li><strong>42 Kocaeli</strong> ekibine ve eğitmenlerine, bu öğrenme yolculuğunda sundukları destek ve kaynaklar için.</li>
+<li>Bu problemi daha önce çözmüş ve deneyimlerini paylaşmış olan tüm geliştiricilere.</li>
+<li>Açık kaynak topluluğuna ve C dilinin sunduğu güçlü araçlara.</li>
+</ul>
+<p dir="auto"><strong>Bu Projeyle İlgili Soru ve Geri Bildirimleriniz İçin:</strong></p>
+<p dir="auto">Proje hakkında herhangi bir sorunuz, hata bildirimi, özellik isteğiniz veya genel bir geri bildiriminiz varsa, lütfen bu GitHub deposunun aşağıdaki bölümlerini kullanmaktan çekinmeyin:</p>
+<ul dir="auto">
+<li>👉 <strong><a href="https://github.com/ehabesdev/philosophers/issues">Issues Bölümü</a>:</strong> Hataları bildirmek, soru sormak veya yeni özellikler önermek için idealdir.</li>
+</ul>
+<p dir="auto">Eğer GitHub profilimde herkese açık bir e-posta adresim bulunuyorsa, oradan da genel konular için ulaşabilirsiniz. Ancak projeye özel konular için yukarıdaki depo bazlı iletişim kanallarını tercih etmeniz, takibi kolaylaştıracaktır.</p>
+<p dir="auto">Afiyet olsun ve kodlamaya devam! 🚀</p>
+<hr>
+</article></div>

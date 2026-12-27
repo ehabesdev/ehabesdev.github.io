@@ -1,0 +1,228 @@
+<div id="file" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="https://github.com/ehabesdev/ehabesdev/blob/main/banner/push_swape.png?raw=true"><img src="https://github.com/ehabesdev/ehabesdev/raw/main/banner/push_swape.png?raw=true" alt="Push_swap 42 project badge" style="max-width: 100%;"></a>
+</p>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">🥞 Push_Swap</h1><a id="user-content--push_swap" class="anchor" aria-label="Permalink: 🥞 Push_Swap" href="#-push_swap"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="https://en.wikipedia.org/wiki/C_programming_language" rel="nofollow"><img src="https://camo.githubusercontent.com/a575159fa8488f2854a7d8e93bfe4b5cae7f49c422681d57ba7267027992859e/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f44696c2d432d626c75652e737667" alt="Dil" data-canonical-src="https://img.shields.io/badge/Dil-C-blue.svg" style="max-width: 100%;"></a>
+<a href="https://www.42network.org/" rel="nofollow"><img src="https://camo.githubusercontent.com/d2155f7a516458ad1cea96b2455b186513b8a8b4ebb84de8e2dabff1521841d0/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4f6b756c2d34322532304e6574776f726b2d626c61636b2e737667" alt="Okul" data-canonical-src="https://img.shields.io/badge/Okul-42%20Network-black.svg" style="max-width: 100%;"></a>
+<a href="https://github.com/42school/norminette/blob/master/pdf/en.norm.pdf"><img src="https://camo.githubusercontent.com/f8dbf9f185a9ff0498eb41317a8191939e072a9da554544f1862b173ed6ca30e/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f4e6f726d2d76342d627269676874677265656e2e737667" alt="Norm" data-canonical-src="https://img.shields.io/badge/Norm-v4-brightgreen.svg" style="max-width: 100%;"></a></p>
+<p dir="auto">Bu proje, <a href="https://www.42kocaeli.com.tr" rel="nofollow">42 Okulları</a> müfredatının bir parçasıdır. Temel amaç, verilen bir tamsayı yığınını (stack A) yalnızca sınırlı sayıda ve önceden tanımlanmış işlemler kullanarak en az hamle ile sıralamaktır. İkinci bir yığın (stack B) yardımcı olarak kullanılabilir.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">📜 Proje Hakkında</h2><a id="user-content--proje-hakkında" class="anchor" aria-label="Permalink: 📜 Proje Hakkında" href="#-proje-hakkında"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>push_swap</code> programı, bir dizi tamsayıyı argüman olarak alır ve bu sayıları A yığınında artan sırada sıralamak için gereken en optimize komut dizisini standart çıktıya yazar. Hedef, sıralamayı mümkün olan en az komutla tamamlamaktır.</p>
+<p dir="auto">Proje, algoritma karmaşıklığı, veri yapısı yönetimi (yığınlar) ve optimizasyon konularında derinlemesine bir anlayış gerektirir.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">✨ Temel Özellikler</h2><a id="user-content--temel-özellikler" class="anchor" aria-label="Permalink: ✨ Temel Özellikler" href="#-temel-özellikler"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>Girdi Doğrulama:</strong> Geçersiz girdileri (sayı olmayanlar, tekrar edenler, taşma sınırları dışındakiler) kontrol eder ve hata mesajı verir.</li>
+<li><strong>Verimli Sıralama Algoritması:</strong> Farklı girdi boyutları için optimize edilmiş sıralama stratejileri kullanır.</li>
+<li><strong>Sınırlı İşlemler:</strong> Yalnızca izin verilen yığın işlemlerini kullanır.</li>
+<li><strong>Norm V4 Uyumluluğu:</strong> Kod, 42 Okulları'nın katı kodlama standartlarına (Norminette v4) uygundur.</li>
+<li><strong>Modüler Tasarım:</strong> Kod, okunabilirlik ve bakım kolaylığı için mantıksal modüllere ayrılmıştır.</li>
+<li><strong>Bonus: <code>checker</code> Program:</strong> <code>push_swap</code> tarafından üretilen komutların doğruluğunu kontrol eden bir yardımcı program içerir.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">⚙️ Nasıl Çalışır?</h2><a id="user-content-️-nasıl-çalışır" class="anchor" aria-label="Permalink: ⚙️ Nasıl Çalışır?" href="#️-nasıl-çalışır"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li><strong>Argüman Ayrıştırma (Parsing):</strong> Program, komut satırı argümanlarını okur, doğrular ve tamsayılara dönüştürerek A yığınına ekler.</li>
+<li><strong>İndeksleme/Normalleştirme:</strong> Sayıların sıralı haldeki pozisyonlarına göre indekslenmesi (veya normalize edilmesi), sıralama algoritmasının daha verimli çalışmasını sağlar. Bu, gerçek değerler yerine 0'dan N-1'e kadar olan sıralı indekslerle çalışmayı kolaylaştırır.</li>
+<li><strong>Sıralama Algoritması:</strong>
+<ul dir="auto">
+<li><strong>Küçük Yığınlar (Örn: 2, 3 veya 5 eleman):</strong> Bu durumlar için önceden hesaplanmış, en az hamle gerektiren sabit komut dizileri kullanılır.</li>
+<li><strong>Büyük Yığınlar:</strong> Bu projede <strong>Gruplama (Chunking)</strong> yöntemi tercih edilmiştir. Aşağıda bu yaklaşım ve Radix Sort ile farkları açıklanmaktadır.</li>
+</ul>
+</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">🧩 Kullanılan Sıralama Yaklaşımı: Gruplama (Chunking)</h3><a id="user-content--kullanılan-sıralama-yaklaşımı-gruplama-chunking" class="anchor" aria-label="Permalink: 🧩 Kullanılan Sıralama Yaklaşımı: Gruplama (Chunking)" href="#-kullanılan-sıralama-yaklaşımı-gruplama-chunking"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Bu projede, büyük yığınları sıralamak için "Gruplama" (Chunking) adı verilen bir strateji kullanılmıştır. Bu yöntemin temel mantığı şöyledir:</p>
+<ol dir="auto">
+<li><strong>Gruplara Ayırma:</strong> Sıralanmış hedef indeksler (0'dan N-1'e kadar) belirli sayıda eşit veya yaklaşık eşit boyutlu gruplara (chunk) ayrılır. Grup sayısı, genellikle yığındaki eleman sayısına bağlı olarak dinamik olarak belirlenir (örneğin, 100 eleman için 5 grup, 500 eleman için 11 grup gibi).</li>
+<li><strong>Grup İşleme:</strong> Algoritma, bu grupları sırayla (veya bazen stratejik olarak farklı sıralarda) işler. Her adımda, mevcut hedef gruba ait olan sayılar A yığınından B yığınına taşınır.</li>
+<li><strong>Optimize Taşıma:</strong> A yığınından B yığınına bir sayı taşınırken, hedef gruptaki sayılardan hangisinin en az <code>ra</code>/<code>rra</code> hamlesiyle A yığınının tepesine getirilebileceği hesaplanır ve o sayı B'ye itilir (<code>pb</code>). Bu, gereksiz rotasyonları azaltmaya yardımcı olur. Genellikle, gruptaki hem en küçük hem de en büyük indekse sahip elemanların A yığınının tepesine olan uzaklıkları kontrol edilir ve daha az hamle gerektiren tercih edilir.</li>
+<li><strong>B'den A'ya Geri Taşıma:</strong> B yığınına yeterli sayıda eleman (genellikle bir veya daha fazla grup tamamlandığında veya B yığını dolmaya yaklaştığında) itildikten sonra, B yığınındaki en büyük (veya hedeflenen sıradaki) eleman A yığınının tepesine getirilir (<code>pa</code>). B'den A'ya taşıma sırasında, B yığınındaki en büyük elemanı tepeye getirmek için en uygun <code>rb</code>/<code>rrb</code> hamlesi seçilir.</li>
+<li><strong>Tekrarlama:</strong> Tüm sayılar sıralı bir şekilde A yığınına geri dönene kadar grup işleme ve taşıma adımları tekrarlanır.</li>
+</ol>
+<p dir="auto"><strong>🤔 Neden Gruplama Yöntemi Tercih Edildi?</strong></p>
+<ul dir="auto">
+<li><strong>📖 Anlaşılabilirlik:</strong> Radix Sort'a kıyasla bazı geliştiriciler için mantığı daha sezgisel olabilir. Gruplar halinde düşünmek, problemi daha küçük alt problemlere ayırmayı kolaylaştırabilir.</li>
+<li><strong>🎨 Esneklik:</strong> Hangi elemanın B'ye itileceği konusunda (grup içindeki en yakın elemanı seçme gibi) optimizasyonlar yapmaya olanak tanır.</li>
+<li><strong>🚀 Performans:</strong> Doğru grup boyutu seçimi ve taşıma optimizasyonları ile özellikle belirli veri dağılımlarında oldukça verimli sonuçlar üretebilir ve Radix Sort ile rekabet edebilir veya daha iyi performans gösterebilir.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">🆚 Gruplama (Chunking) vs. Radix Sort</h3><a id="user-content--gruplama-chunking-vs-radix-sort" class="anchor" aria-label="Permalink: 🆚 Gruplama (Chunking) vs. Radix Sort" href="#-gruplama-chunking-vs-radix-sort"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>push_swap</code> probleminde sıkça kullanılan bir diğer popüler yöntem Radix Sort (Taban Sıralaması)'dur. İki yöntemin temel farkları şunlardır:</p>
+<ul dir="auto">
+<li><strong>🔢 Radix Sort:</strong>
+<ul dir="auto">
+<li>Sayıların indekslerinin <strong>ikili (binary) gösterimi</strong> üzerinden çalışır.</li>
+<li>Her adımda, sayıların belirli bir biti (en anlamsız bitten başlayarak) kontrol edilir.</li>
+<li>Bite göre (0 veya 1) sayılar A'dan B'ye itilir (<code>pb</code>) veya A'da bırakılır (<code>ra</code>).</li>
+<li>Bir bit pozisyonu için tüm sayılar işlendikten sonra, B'deki sayılar tekrar A'ya alınır (<code>pa</code>).</li>
+<li>Bu işlem, en anlamlı bite kadar tüm bitler için tekrarlanır.</li>
+<li>Genellikle büyük ve rastgele dağılmış veri setlerinde çok verimlidir. Mantığı tamamen bit manipülasyonuna dayanır.</li>
+</ul>
+</li>
+<li><strong>🧩 Gruplama (Chunking):</strong>
+<ul dir="auto">
+<li>Sayıların indekslerinin <strong>değer aralıkları (gruplar)</strong> üzerinden çalışır.</li>
+<li>Sayıları bitlerine göre değil, ait oldukları <strong>indeks grubuna</strong> göre B'ye iter.</li>
+<li>Hangi sayının B'ye itileceği konusunda daha <strong>stratejik kararlar</strong> (en az hamle gerektireni seçme gibi) alınabilir.</li>
+<li>Radix'e göre implementasyonu ve ince ayarı (grup boyutu gibi) farklı bir yaklaşım gerektirir.</li>
+</ul>
+</li>
+</ul>
+<p dir="auto">Her iki yöntemin de amacı en az hamle ile sıralama yapmaktır ve farklı durumlarda birbirlerine göre avantajları veya dezavantajları olabilir. Bu projede Gruplama yöntemi, sağladığı esneklik ve optimize taşıma potansiyeli nedeniyle tercih edilmiştir.</p>
+<ol start="4" dir="auto">
+<li><strong>Komut Üretimi:</strong> Algoritmanın adımları, izin verilen <code>push_swap</code> komutlarına (<code>sa</code>, <code>pb</code>, <code>ra</code> vb.) çevrilir.</li>
+<li><strong>Çıktı:</strong> Optimize edilmiş komut listesi standart çıktıya yazdırılır.</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">🛠️ Kullanım ve Derleme</h2><a id="user-content-️-kullanım-ve-derleme" class="anchor" aria-label="Permalink: 🛠️ Kullanım ve Derleme" href="#️-kullanım-ve-derleme"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li>
+<p dir="auto"><strong>Projeyi Klonlama:</strong>
+Öncelikle projeyi GitHub deposundan yerel makinenize klonlayın:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone git@github.com:ehabesdev/push_swap.git push_swap
+cd push_swap"><pre>git clone git@github.com:ehabesdev/push_swap.git push_swap
+<span class="pl-c1">cd</span> push_swap</pre></div>
+</li>
+<li>
+<p dir="auto"><strong>Derleme:</strong>
+Projeyi derlemek için kök dizinde aşağıdaki komutları kullanabilirsiniz:</p>
+<ul dir="auto">
+<li>
+<p dir="auto"><strong>Zorunlu Kısım (<code>push_swap</code>):</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="make"><pre>make</pre></div>
+<p dir="auto">Bu komut, <code>push_swap</code> yürütülebilir dosyasını oluşturur.</p>
+</li>
+<li>
+<p dir="auto"><strong>Bonus Kısım (<code>checker</code>):</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="make bonus"><pre>make bonus</pre></div>
+<p dir="auto">Bu komut, <code>checker</code> yürütülebilir dosyasını oluşturur.</p>
+</li>
+</ul>
+</li>
+</ol>
+<p dir="auto"><strong><code>push_swap</code> Kullanımı:</strong></p>
+<p dir="auto">Programı çalıştırmak için sıralanacak tamsayıları argüman olarak verin:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./push_swap 4 67 3 8 2 90"><pre>./push_swap 4 67 3 8 2 90</pre></div>
+<p dir="auto"><strong><code>checker</code> (Bonus) Kullanımı:</strong></p>
+<p dir="auto"><code>checker</code>, standart girdiden komutları okur ve verilen başlangıç yığınını bu komutlarla sıralayıp sıralamadığını kontrol eder.</p>
+<ul dir="auto">
+<li>
+<p dir="auto"><strong>Manuel Komut Girişi:</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./checker 4 67 3 8 2 90
+# Komutları buraya girin (örn: sa, pb, ra), her biri yeni satırda
+# Girişi bitirmek için CTRL+D"><pre>./checker 4 67 3 8 2 90
+<span class="pl-c"><span class="pl-c">#</span> Komutları buraya girin (örn: sa, pb, ra), her biri yeni satırda</span>
+<span class="pl-c"><span class="pl-c">#</span> Girişi bitirmek için CTRL+D</span></pre></div>
+</li>
+<li>
+<p dir="auto"><strong><code>push_swap</code> Çıktısı ile Kullanım:</strong></p>
+<ul dir="auto">
+<li>
+<p dir="auto"><strong>Basit Örnek:</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="ARG=&quot;4 67 3 8 2 90&quot;; ./push_swap $ARG | ./checker $ARG"><pre>ARG=<span class="pl-s"><span class="pl-pds">"</span>4 67 3 8 2 90<span class="pl-pds">"</span></span><span class="pl-k">;</span> ./push_swap <span class="pl-smi">$ARG</span> <span class="pl-k">|</span> ./checker <span class="pl-smi">$ARG</span></pre></div>
+</li>
+<li>
+<p dir="auto"><strong><code>perl</code> ile Rastgele Sayılar:</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="ARG=$(perl -MList::Util=shuffle -e 'my @arr = (-1000..1000); @arr = shuffle(@arr); print join(&quot; &quot;, @arr[0..5]);')"><pre>ARG=<span class="pl-s"><span class="pl-pds">$(</span>perl -MList::Util=shuffle -e <span class="pl-s"><span class="pl-pds">'</span>my @arr = (-1000..1000); @arr = shuffle(@arr); print join(" ", @arr[0..5]);<span class="pl-pds">'</span></span><span class="pl-pds">)</span></span></pre></div>
+</li>
+<li>
+<p dir="auto"><strong><code>perl</code> ile Daha Büyük Rastgele Sayılar:</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="# Not: Perl komutunun çalışması için sisteminizde Perl ve List::Util modülünün kurulu olması gerekir.
+# Daha büyük rastgele sayılarla (örn: 701 adet, -1000 ile 1000 arasında):
+
+ARG=$(perl -MList::Util=shuffle -e 'my @arr = (-1000..1000); @arr = shuffle(@arr); print join(&quot; &quot;, @arr[0..700]);')
+./push_swap $ARG | ./checker $ARG
+
+```checker`, yığın doğru sıralandıysa `OK`, sıralanmadıysa `KO` çıktısı verir. Hatalı bir komut girilirse `Error` verir."><pre><span class="pl-c"><span class="pl-c">#</span> Not: Perl komutunun çalışması için sisteminizde Perl ve List::Util modülünün kurulu olması gerekir.</span>
+<span class="pl-c"><span class="pl-c">#</span> Daha büyük rastgele sayılarla (örn: 701 adet, -1000 ile 1000 arasında):</span>
+
+ARG=<span class="pl-s"><span class="pl-pds">$(</span>perl -MList::Util=shuffle -e <span class="pl-s"><span class="pl-pds">'</span>my @arr = (-1000..1000); @arr = shuffle(@arr); print join(" ", @arr[0..700]);<span class="pl-pds">'</span></span><span class="pl-pds">)</span></span>
+./push_swap <span class="pl-smi">$ARG</span> <span class="pl-k">|</span> ./checker <span class="pl-smi">$ARG</span>
+
+<span class="pl-s"><span class="pl-pds">`</span><span class="pl-pds">`</span><span class="pl-pds">`</span>checker<span class="pl-pds">`</span></span>, yığın doğru sıralandıysa <span class="pl-s"><span class="pl-pds">`</span>OK<span class="pl-pds">`</span></span>, sıralanmadıysa <span class="pl-s"><span class="pl-pds">`</span>KO<span class="pl-pds">`</span></span> çıktısı verir. Hatalı bir komut girilirse <span class="pl-s"><span class="pl-pds">`</span>Error<span class="pl-pds">`</span></span> verir.</pre></div>
+</li>
+<li>
+<p dir="auto"><strong>Performans Kontrolü (Adım Sayısı):</strong></p>
+<ul dir="auto">
+<li>
+<p dir="auto"><strong>100 Sayı İçin:</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="# Hedef: 100 sayı için &lt; 700 adım (Minimum geçer not: 80)
+
+ARG=$(perl -MList::Util=shuffle -e 'my @arr = (-1000..1000); @arr = shuffle(@arr); print join(&quot; &quot;, @arr[0..99]);')
+./push_swap $ARG | wc -l"><pre><span class="pl-c"><span class="pl-c">#</span> Hedef: 100 sayı için &lt; 700 adım (Minimum geçer not: 80)</span>
+
+ARG=<span class="pl-s"><span class="pl-pds">$(</span>perl -MList::Util=shuffle -e <span class="pl-s"><span class="pl-pds">'</span>my @arr = (-1000..1000); @arr = shuffle(@arr); print join(" ", @arr[0..99]);<span class="pl-pds">'</span></span><span class="pl-pds">)</span></span>
+./push_swap <span class="pl-smi">$ARG</span> <span class="pl-k">|</span> wc -l</pre></div>
+</li>
+<li>
+<p dir="auto"><strong>500 Sayı İçin:</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="# Hedef: 500 sayı için &lt; 5500 adım (Tam puan / Bonus için)
+
+ARG=$(perl -MList::Util=shuffle -e 'my @arr = (-1000..1000); @arr = shuffle(@arr); print join(&quot; &quot;, @arr[0..499]);')
+./push_swap $ARG | wc -l"><pre><span class="pl-c"><span class="pl-c">#</span> Hedef: 500 sayı için &lt; 5500 adım (Tam puan / Bonus için)</span>
+
+ARG=<span class="pl-s"><span class="pl-pds">$(</span>perl -MList::Util=shuffle -e <span class="pl-s"><span class="pl-pds">'</span>my @arr = (-1000..1000); @arr = shuffle(@arr); print join(" ", @arr[0..499]);<span class="pl-pds">'</span></span><span class="pl-pds">)</span></span>
+./push_swap <span class="pl-smi">$ARG</span> <span class="pl-k">|</span> wc -l</pre></div>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">📚 Kullanılabilir İşlemler</h2><a id="user-content--kullanılabilir-i̇şlemler" class="anchor" aria-label="Permalink: 📚 Kullanılabilir İşlemler" href="#-kullanılabilir-i̇şlemler"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th align="left">Komut</th>
+<th align="left">Açıklama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>sa</code></td>
+<td align="left"><code>swap a</code>: A yığınındaki ilk iki elemanı yer değiştirir.</td>
+</tr>
+<tr>
+<td align="left"><code>sb</code></td>
+<td align="left"><code>swap b</code>: B yığınındaki ilk iki elemanı yer değiştirir.</td>
+</tr>
+<tr>
+<td align="left"><code>ss</code></td>
+<td align="left"><code>sa</code> ve <code>sb</code> işlemlerini aynı anda yapar.</td>
+</tr>
+<tr>
+<td align="left"><code>pa</code></td>
+<td align="left"><code>push a</code>: B yığınındaki ilk elemanı A yığınının başına alır.</td>
+</tr>
+<tr>
+<td align="left"><code>pb</code></td>
+<td align="left"><code>push b</code>: A yığınındaki ilk elemanı B yığınının başına alır.</td>
+</tr>
+<tr>
+<td align="left"><code>ra</code></td>
+<td align="left"><code>rotate a</code>: A yığınındaki tüm elemanları bir pozisyon yukarı kaydırır (ilk eleman sona geçer).</td>
+</tr>
+<tr>
+<td align="left"><code>rb</code></td>
+<td align="left"><code>rotate b</code>: B yığınındaki tüm elemanları bir pozisyon yukarı kaydırır (ilk eleman sona geçer).</td>
+</tr>
+<tr>
+<td align="left"><code>rr</code></td>
+<td align="left"><code>ra</code> ve <code>rb</code> işlemlerini aynı anda yapar.</td>
+</tr>
+<tr>
+<td align="left"><code>rra</code></td>
+<td align="left"><code>reverse rotate a</code>: A yığınındaki tüm elemanları bir pozisyon aşağı kaydırır (son eleman başa geçer).</td>
+</tr>
+<tr>
+<td align="left"><code>rrb</code></td>
+<td align="left"><code>reverse rotate b</code>: B yığınındaki tüm elemanları bir pozisyon aşağı kaydırır (son eleman başa geçer).</td>
+</tr>
+<tr>
+<td align="left"><code>rrr</code></td>
+<td align="left"><code>rra</code> ve <code>rrb</code> işlemlerini aynı anda yapar.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">🙏 Teşekkürler</h2><a id="user-content--teşekkürler" class="anchor" aria-label="Permalink: 🙏 Teşekkürler" href="#-teşekkürler"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Bu projenin geliştirilmesi sürecinde sağlanan eğitim ve kaynaklar için <strong>42 Kocaeli</strong> ekibine teşekkür ederim. Ayrıca, proje süresince fikir alışverişinde bulunduğum veya karşılaştığım zorluklarda yardımcı olan tüm <strong>42 Network öğrencilerine (cadet)</strong> ve yol gösterici olan çeşitli <strong>çevrimiçi kaynaklara</strong> minnettarım.</p>
+</article></div>

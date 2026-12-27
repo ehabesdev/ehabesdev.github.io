@@ -1,0 +1,111 @@
+<div id="file" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">libft - C Fonksiyonları Kütüphanesi</h1><a id="user-content-libft---c-fonksiyonları-kütüphanesi" class="anchor" aria-label="Permalink: libft - C Fonksiyonları Kütüphanesi" href="#libft---c-fonksiyonları-kütüphanesi"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Bu proje, C dilinde sıkça kullanılan fonksiyonların yeniden yazılmış ve optimize edilmiş versiyonlarını içeren bir kütüphanedir. Amaç, standart C kütüphanesine (libc) benzer işlevler sunarken, aynı zamanda bazı ek ve özelleştirilmiş fonksiyonlar da sağlamaktır. Bu kütüphane, C programlama projelerinizde size temel yapı taşları sağlayarak geliştirme sürecini hızlandırmanıza ve kodunuzu daha okunaklı hale getirmenize yardımcı olacaktır.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">İçindekiler</h2><a id="user-content-i̇çindekiler" class="anchor" aria-label="Permalink: İçindekiler" href="#i̇çindekiler"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>Karakter Kontrol Fonksiyonları:</strong>
+<ul dir="auto">
+<li><code>ft_isalpha</code>: Karakterin alfabetik olup olmadığını kontrol eder.</li>
+<li><code>ft_isdigit</code>: Karakterin rakam olup olmadığını kontrol eder.</li>
+<li><code>ft_isalnum</code>: Karakterin alfanümerik olup olmadığını kontrol eder.</li>
+<li><code>ft_isascii</code>: Karakterin ASCII karakter aralığında olup olmadığını kontrol eder.</li>
+<li><code>ft_isprint</code>: Karakterin yazdırılabilir bir karakter olup olmadığını kontrol eder.</li>
+</ul>
+</li>
+<li><strong>Dönüşüm Fonksiyonları:</strong>
+<ul dir="auto">
+<li><code>ft_toupper</code>: Küçük harfleri büyük harfe dönüştürür.</li>
+<li><code>ft_tolower</code>: Büyük harfleri küçük harfe dönüştürür.</li>
+<li><code>ft_atoi</code>: String'i integer'a dönüştürür.</li>
+</ul>
+</li>
+<li><strong>Bellek Fonksiyonları:</strong>
+<ul dir="auto">
+<li><code>ft_memset</code>: Bellek bloğunu belirli bir değerle doldurur.</li>
+<li><code>ft_bzero</code>: Bellek bloğunu sıfırlar.</li>
+<li><code>ft_memcpy</code>: Bellek bloğunu kopyalar.</li>
+<li><code>ft_memmove</code>: Bellek bloğunu güvenli bir şekilde taşır.</li>
+<li><code>ft_memchr</code>: Bellek bloğunda belirli bir karakteri arar.</li>
+<li><code>ft_memcmp</code>: İki bellek bloğunu karşılaştırır.</li>
+<li><code>ft_calloc</code>: Dinamik bellek ayırır ve sıfırlar.</li>
+</ul>
+</li>
+<li><strong>String Fonksiyonları:</strong>
+<ul dir="auto">
+<li><code>ft_strlen</code>: String'in uzunluğunu hesaplar.</li>
+<li><code>ft_strlcpy</code>: String'i kopyalar (boyut sınırlamasıyla).</li>
+<li><code>ft_strlcat</code>: String'leri birleştirir (boyut sınırlamasıyla).</li>
+<li><code>ft_strchr</code>: String'de belirli bir karakteri arar.</li>
+<li><code>ft_strrchr</code>: String'de belirli bir karakterin son oluşumunu arar.</li>
+<li><code>ft_strncmp</code>: İki string'i karşılaştırır (boyut sınırlamasıyla).</li>
+<li><code>ft_strnstr</code>: Bir string içinde başka bir string'i arar (boyut sınırlamasıyla).</li>
+<li><code>ft_strdup</code>: String'in bir kopyasını oluşturur.</li>
+<li><code>ft_substr</code>: String'in bir alt dizesini oluşturur.</li>
+<li><code>ft_strjoin</code>: İki string'i birleştirir.</li>
+<li><code>ft_strtrim</code>: String'in başlangıcından ve sonundan belirtilen karakterleri kaldırır.</li>
+<li><code>ft_split</code>: String'i belirtilen ayırıcıya göre alt dizelere böler.</li>
+<li><code>ft_itoa</code>: Integer'ı string'e dönüştürür.</li>
+<li><code>ft_strmapi</code>: String'in her karakterine belirtilen fonksiyonu uygular.</li>
+<li><code>ft_striteri</code>: String'in her karakterine belirtilen fonksiyonu uygular (indeks bilgisiyle).</li>
+</ul>
+</li>
+<li><strong>Giriş/Çıkış Fonksiyonları:</strong>
+<ul dir="auto">
+<li><code>ft_putchar_fd</code>: Belirtilen dosya tanımlayıcısına bir karakter yazar.</li>
+<li><code>ft_putstr_fd</code>: Belirtilen dosya tanımlayıcısına bir string yazar.</li>
+<li><code>ft_putendl_fd</code>: Belirtilen dosya tanımlayıcısına bir string yazar ve yeni satır ekler.</li>
+<li><code>ft_putnbr_fd</code>: Belirtilen dosya tanımlayıcısına bir integer yazar.</li>
+</ul>
+</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Kurulum</h2><a id="user-content-kurulum" class="anchor" aria-label="Permalink: Kurulum" href="#kurulum"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li>
+<p dir="auto">Projeyi klonlayın:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone git@github.com:ehabesdev/libft.git"><pre>git clone git@github.com:ehabesdev/libft.git</pre></div>
+</li>
+<li>
+<p dir="auto">Projeye gidin:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="cd libft"><pre><span class="pl-c1">cd</span> libft</pre></div>
+</li>
+<li>
+<p dir="auto">Kitaplığı derleyin:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="make"><pre>make</pre></div>
+</li>
+<li>
+<p dir="auto">Oluşan <code>libft.a</code> dosyasını projenize bağlayın.</p>
+</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Kullanım</h2><a id="user-content-kullanım" class="anchor" aria-label="Permalink: Kullanım" href="#kullanım"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Fonksiyonları kullanmak için projenize ilgili başlık dosyasını ekleyin:</p>
+<div class="highlight highlight-source-c notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="#include &quot;libft.h&quot;
+#include &lt;stdio.h&gt;
+
+int main() {
+    char *str = &quot;Merhaba,Dünya,nasılsın?&quot;;
+    char **result = ft_split(str, ',');
+    int i = 0;
+    while (result[i])
+    {
+        printf(&quot;Kelime %d: %s\n&quot;, i, result[i]);
+        free(result[i]);
+        i++;
+    }
+    free(result);
+    return (0);
+}"><pre><span class="pl-k">#include</span> <span class="pl-s">"libft.h"</span>
+<span class="pl-k">#include</span> <span class="pl-s">&lt;stdio.h&gt;</span>
+
+<span class="pl-smi">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-smi">char</span> <span class="pl-c1">*</span><span class="pl-s1">str</span> <span class="pl-c1">=</span> <span class="pl-s">"Merhaba,Dünya,nasılsın?"</span>;
+    <span class="pl-smi">char</span> <span class="pl-c1">*</span><span class="pl-c1">*</span><span class="pl-s1">result</span> <span class="pl-c1">=</span> <span class="pl-en">ft_split</span>(<span class="pl-s1">str</span>, <span class="pl-c1">','</span>);
+    <span class="pl-smi">int</span> <span class="pl-s1">i</span> <span class="pl-c1">=</span> <span class="pl-c1">0</span>;
+    <span class="pl-k">while</span> (<span class="pl-s1">result</span>[<span class="pl-s1">i</span>])
+    {
+        <span class="pl-en">printf</span>(<span class="pl-s">"Kelime %d: %s\n"</span>, <span class="pl-s1">i</span>, <span class="pl-s1">result</span>[<span class="pl-s1">i</span>]);
+        <span class="pl-en">free</span>(<span class="pl-s1">result</span>[<span class="pl-s1">i</span>]);
+        <span class="pl-s1">i</span><span class="pl-c1">++</span>;
+    }
+    <span class="pl-en">free</span>(<span class="pl-s1">result</span>);
+    <span class="pl-k">return</span> (<span class="pl-c1">0</span>);
+}</pre></div>
+</article></div>

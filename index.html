@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ehabesdev</title>
+  <meta name="description" content="The projects of ehabesdev, on a Windows XP desktop.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="img/flag.png">
+  <link rel="stylesheet" href="css/scroll.css">
+  <link rel="stylesheet" href="css/xp.css">
+  <script defer src="js/content.js"></script>
+  <script defer src="js/base.js"></script>
+  <script defer src="js/menus.js"></script>
+  <script defer src="js/windows.js"></script>
+  <script defer src="js/files.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/explorer.js"></script>
+  <script defer src="js/browser.js"></script>
+  <script defer src="js/notepad.js"></script>
+  <script defer src="js/shell.js"></script>
+  <script defer src="js/session.js"></script>
+</head>
+<body>
+<div id="screen">
+
+  <section class="scene" id="boot">
+    <div role="img" aria-label="Microsoft Windows XP is starting"><span><i></i></span></div>
+  </section>
+
+  <section class="scene" id="welcome" hidden>
+    <main>
+      <div class="side">
+        <img src="img/welcome/logo.png" alt="Microsoft Windows XP">
+        <p id="message"></p>
+      </div>
+      <em>welcome</em>
+      <button id="account" class="account"><span><img alt=""></span><b></b><small></small></button>
+    </main>
+    <footer>
+      <button id="shutdown">Turn off computer</button>
+      <p>After you log on, you can add or change accounts.<br>Just go to Control Panel and click User Accounts.</p>
+    </footer>
+  </section>
+
+  <section class="scene" id="work" hidden>
+    <div id="desktop"><div id="icons" tabindex="-1"></div></div>
+
+    <div id="startmenu" hidden>
+      <header class="account"><span><img alt=""></span><b></b></header>
+      <div class="columns"><ul></ul><ul></ul></div>
+      <footer>
+        <button id="logoff"><i></i><span><u>L</u>og Off</span></button>
+        <button id="turnoff"><i></i><span>T<u>u</u>rn Off Computer</span></button>
+      </footer>
+    </div>
+
+    <div id="volume" hidden>
+      <label for="level">Volume</label>
+      <input id="level" type="range" value="50">
+      <label><input id="mute" type="checkbox"><span><u>M</u>ute</span></label>
+    </div>
+
+    <footer id="taskbar">
+      <button id="start" aria-label="Start" aria-expanded="false"></button>
+      <div id="tasks"></div>
+      <div id="tray">
+        <button id="speaker" aria-label="Volume" data-tip="Volume"><img src="img/icons/volume-16.png" alt=""></button>
+        <time id="clock"></time>
+      </div>
+    </footer>
+  </section>
+
+  <section class="scene" id="off" hidden>
+    <p>It is now safe to turn off your computer.</p>
+  </section>
+
+</div>
+
+<!-- Selected icons get the colour of the selection. Behind some dialogs the colours fade. -->
+<svg width="0" height="0" aria-hidden="true">
+  <filter id="selected" color-interpolation-filters="sRGB">
+    <feFlood flood-color="#316ac5" flood-opacity="0.5"/>
+    <feComposite in2="SourceAlpha" operator="in" result="colour"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="colour"/></feMerge>
+  </filter>
+  <filter id="fading" color-interpolation-filters="sRGB"><feColorMatrix/></filter>
+</svg>
+
+<noscript>This page is a working Windows XP desktop and needs JavaScript. All projects are at <a href="https://github.com/ehabesdev">github.com/ehabesdev</a>.</noscript>
+</body>
+</html>

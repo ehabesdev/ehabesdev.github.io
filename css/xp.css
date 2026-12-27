@@ -1,0 +1,858 @@
+/* The look of Windows XP: Luna, blue. The sizes were measured on pictures of the original. */
+
+:root {
+  --face: #ece9d8; /* dialogs and bars */
+  --highlight: #316ac5; /* what is selected */
+  --grey: #aca899; /* what cannot be used */
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+body {
+  color: #000;
+  font: 11px/13px Tahoma, "DejaVu Sans Condensed", Geneva, sans-serif;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: inherit;
+}
+
+button:focus, .window:focus, .files:focus, #icons:focus { outline: 0; }
+.keys button:focus-visible:not(.icon, .push) { outline: 1px dotted; outline-offset: -2px; }
+u { text-decoration: none; }
+.keys u { text-decoration: underline; }
+iframe { display: block; border: 0; }
+.dragging iframe { pointer-events: none; }
+#screen, .scene { position: absolute; inset: 0; overflow: clip; } /* the focus cannot scroll them either */
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+/* ---------------------------------------------------------------- switching on and off */
+
+/* The picture has the size of the old screens, 640 × 480. All parts keep their place in it. */
+#boot div {
+  position: absolute;
+  inset: 0;
+  width: min(100vw, 133.333vh);
+  height: min(75vw, 100vh);
+  margin: auto;
+  background: url("../img/boot.png") 0 0 / 100% 100%;
+}
+
+#boot span { position: absolute; top: 73.75%; left: 40.469%; width: 18.75%; height: 1.875%; overflow: hidden; }
+
+#boot i {
+  position: absolute;
+  width: 18.333%;
+  height: 100%;
+  background: url("../img/blocks.png") 0 0 / 100% 100%;
+  animation: boot 1.7s steps(18) 0.9s infinite backwards;
+}
+
+@keyframes boot {
+  from { left: -13.333%; }
+  to { left: 106.667%; }
+}
+
+#off { display: grid; place-items: center; color: #f49f3d; font: 24px Arial, sans-serif; }
+
+#welcome {
+  display: flex;
+  flex-direction: column;
+  background: #5a7edc;
+  color: #eff7ff;
+  font: 19px/22px Tahoma, "DejaVu Sans Condensed", Geneva, sans-serif;
+}
+
+#welcome::before {
+  flex: none;
+  height: 80px;
+  background: #00309c url("../img/welcome/line-top.png") 0 100% / 100% 2px no-repeat;
+  content: "";
+}
+
+#welcome main {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  background: url("../img/welcome/glow.png") no-repeat;
+}
+
+#welcome main::before {
+  position: absolute;
+  left: calc(50% - 2px);
+  width: 1px;
+  height: 100%;
+  background: url("../img/welcome/line.png") 0 0 / 100% 100%;
+  content: "";
+}
+
+.side { width: calc(50% - 22px); font-family: Arial, sans-serif; text-align: right; }
+.side img { display: block; margin-left: auto; }
+#message { height: 22px; margin: 21px 24px 0 0; }
+
+#welcome em {
+  position: absolute;
+  right: calc(50% + 30px);
+  display: none;
+  font: italic bold 48px/48px Arial, sans-serif;
+  text-shadow: 2px 3px #3a5ec4;
+}
+
+#account {
+  position: absolute;
+  left: calc(50% + 26px);
+  width: 308px;
+  height: 72px;
+  margin-top: -6px;
+  cursor: pointer;
+}
+
+#account.chosen { background: url("../img/welcome/account.png"); }
+
+#account span {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 5px;
+  background: url("../img/welcome/tile.png");
+}
+
+#account:is(:hover, .chosen) span { background-image: url("../img/welcome/tile-hover.png"); }
+#account img { display: block; width: 48px; height: 48px; }
+#account b { position: absolute; top: 7px; left: 74px; font-weight: normal; }
+#account small { position: absolute; top: 28px; left: 74px; color: #00309c; font: bold 11px/13px Tahoma, sans-serif; }
+
+#welcome footer {
+  position: relative;
+  flex: none;
+  height: 96px;
+  background: url("../img/welcome/line-bottom.png") 0 0 / 100% 2px no-repeat, linear-gradient(90deg, #3934ad, #00309c);
+  color: #fff;
+}
+
+#shutdown {
+  position: absolute;
+  top: 22px;
+  left: 25px;
+  height: 26px;
+  padding: 0 0 2px 30px;
+  background: url("../img/welcome/turnoff.png") no-repeat;
+  letter-spacing: 0.25px;
+  cursor: pointer;
+}
+
+#shutdown:hover { background-image: url("../img/welcome/turnoff-hover.png"); }
+#welcome footer p { position: absolute; top: 22px; left: calc(100% - 330px); margin: 0; font-size: 12px; line-height: 14px; letter-spacing: 0.25px; }
+
+/* It waits for the first screen, says "welcome", or shows only the logo with a message. */
+#welcome[data-state="blank"] { background: #4a69c3; }
+#welcome[data-state="blank"] > *, #welcome[data-state="blank"]::before { visibility: hidden; }
+#welcome[data-state="leave"] .side { width: calc(50% + 172px); }
+#welcome[data-state="enter"] { cursor: progress; pointer-events: none; }
+#welcome[data-state="enter"] em { display: block; }
+#welcome[data-state="enter"] #account span { background-image: url("../img/welcome/tile.png"); }
+#welcome[data-state="enter"] .side,
+#welcome[data-state="leave"] #account,
+#welcome[data-state="leave"] main::before,
+#welcome:not([data-state="choose"]) footer > * { visibility: hidden; }
+
+/* ---------------------------------------------------------------- the desktop and its icons */
+
+#desktop {
+  position: absolute;
+  inset: 0 0 30px;
+  background: #004e98 url("../img/bliss.jpg") center / cover;
+}
+
+#icons { position: absolute; inset: 0; overflow: clip; }
+#icons.empty .icon { display: none; }
+#icons .icon { position: absolute; }
+#icons .corner { inset: auto 5px 30px auto !important; }
+
+.icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: start;
+  width: 75px;
+  padding-top: 2px;
+  text-align: center;
+}
+
+.icon img { width: 32px; height: 32px; margin-bottom: 4px; }
+.icon > span { max-width: 75px; padding: 0 2px 2px; }
+.icon small { display: none; overflow: hidden; color: #808080; font: inherit; text-overflow: ellipsis; white-space: pre; }
+
+.icon > span > span {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.icon.selected > span > span { -webkit-line-clamp: none; }
+#icons .icon > span { color: #fff; text-shadow: 0.5px 1px 2.5px #000, 0.5px 1px 2.5px rgb(0 0 0 / 20%); }
+.icon.selected { z-index: 1; }
+.icon.selected > span { background: var(--face); color: #000 !important; text-shadow: none !important; }
+:focus-within > .icon.selected img { filter: url("#selected"); }
+:focus-within > .icon.selected > span { background: var(--highlight); color: #fff !important; }
+.icon.selected:focus > span { outline: 1px dotted #ce953a; outline-offset: -1px; }
+.icon.copy { z-index: 2; opacity: 0.5; }
+
+.marquee { position: absolute; z-index: 3; border: 1px solid #316ac5; background: rgb(49 106 197 / 27%); }
+
+/* ---------------------------------------------------------------- windows */
+
+.window {
+  position: absolute;
+  border: solid transparent;
+  border-width: 30px 4px 4px;
+  border-image: url("../img/luna/frame-inactive.png") 30 35 4 28 / 30px 35px 4px 28px;
+  background: var(--face) padding-box;
+}
+
+.window.active { border-image-source: url("../img/luna/frame.png"); }
+.window.minimized { visibility: hidden; }
+
+.window.dialog {
+  border-width: 29px 3px 3px;
+  border-image: url("../img/luna/dialog-inactive.png") 29 35 3 28 / 29px 35px 3px 28px;
+}
+
+.window.dialog.active { border-image-source: url("../img/luna/dialog.png"); }
+
+.window.maximized {
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  border-width: 26px 0 0;
+  border-image: url("../img/luna/frame-max-inactive.png") 26 35 0 28 / 26px 35px 0 28px;
+}
+
+.window.maximized.active { border-image-source: url("../img/luna/frame-max.png"); }
+
+.titlebar {
+  position: absolute;
+  top: -30px;
+  right: -4px;
+  left: -4px;
+  display: flex;
+  gap: 2px;
+  height: 30px;
+  padding: 6px 6px 0;
+  color: #d8e4f8;
+  font: bold 13px/15px "Trebuchet MS", Tahoma, sans-serif;
+}
+
+.active > .titlebar { color: #fff; text-shadow: 1px 1px #0f1089; }
+.dialog > .titlebar { top: -29px; right: -3px; left: -3px; height: 29px; padding: 5px 5px 0 7px; }
+.maximized > .titlebar { top: -26px; right: 0; left: 0; height: 26px; padding: 2px 2px 0; }
+.titlebar img { flex: none; width: 16px; height: 16px; margin: 2px 2px 0 0; }
+.titlebar span { flex: 1; overflow: hidden; height: 20px; padding-top: 3px; text-overflow: ellipsis; white-space: pre; }
+
+/* minimize, maximize, restore and close below each other; normal, hover, pressed and inactive side by side */
+.titlebar button { flex: none; width: 21px; height: 21px; background: url("../img/luna/caption.png") -63px 0; }
+.active > .titlebar button { background-position-x: 0; }
+.titlebar button:hover { background-position-x: -21px !important; }
+.titlebar button:hover:active { background-position-x: -42px !important; }
+.titlebar .Maximize { background-position-y: -21px; }
+.maximized > .titlebar .Maximize { background-position-y: -42px; }
+.titlebar .Close { background-position-y: -63px; }
+
+.maximized .edge { display: none; }
+.edge { position: absolute; z-index: 1; }
+.n, .s { right: 8px; left: 8px; height: 4px; cursor: ns-resize; }
+.w, .e { top: -18px; bottom: 8px; width: 4px; cursor: ew-resize; }
+.n, .nw, .ne { top: -30px; }
+.s, .sw, .se { bottom: -4px; }
+.w, .nw, .sw { left: -4px; }
+.e, .ne, .se { right: -4px; }
+.nw, .ne, .sw, .se { width: 12px; height: 12px; }
+.nw, .se { cursor: nwse-resize; }
+.ne, .sw { cursor: nesw-resize; }
+.se { width: 18px; height: 18px; }
+
+/* A flying title bar looks as in the Windows versions before. */
+.titlebar.ghost {
+  z-index: 99997;
+  right: auto;
+  background: linear-gradient(90deg, #0054e3, #3d95ff);
+  color: #fff;
+  pointer-events: none;
+}
+
+.ghost button { visibility: hidden; }
+
+/* ---------------------------------------------------------------- buttons, messages and tooltips */
+
+.push {
+  min-width: 75px;
+  height: 23px;
+  border: solid transparent;
+  border-width: 0 8px;
+  border-image: url("../img/luna/push.png") 0 8 fill;
+  text-align: center;
+}
+
+.push:focus { border-image-source: url("../img/luna/push-default.png"); }
+.push:hover { border-image-source: url("../img/luna/push-hover.png"); }
+.push:hover:active { border-image-source: url("../img/luna/push-press.png"); }
+.keys .push:focus { outline: 1px dotted #000; outline-offset: -4px; }
+
+.message {
+  display: grid;
+  grid-template: "icon text" auto "buttons buttons" auto / 32px auto;
+  gap: 17px 19px;
+  max-width: 520px;
+  padding: 11px 10px 11px 11px;
+}
+
+.message p { align-self: center; margin: 0; white-space: pre-line; }
+.message footer { grid-area: buttons; display: flex; gap: 6px; justify-content: center; }
+
+.tip {
+  position: absolute;
+  z-index: 100003;
+  max-width: 300px;
+  padding: 2px 4px 3px;
+  border: 1px solid #000;
+  background: #ffffe1;
+  box-shadow: 4px 4px 3px -2px rgb(0 0 0 / 50%);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- menus */
+
+.menu {
+  position: absolute;
+  z-index: 100001;
+  display: grid;
+  grid-template-columns: auto auto;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid var(--grey);
+  background: #fff;
+  box-shadow: 4px 4px 3px -2px rgb(0 0 0 / 50%);
+  list-style: none;
+}
+
+.menu.fade, #startmenu { animation: fade 0.12s; }
+
+.menu .item {
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  height: 17px;
+  padding: 2px 24px 2px 18px;
+  white-space: nowrap;
+}
+
+.menu kbd { font: inherit; }
+.menu kbd:not(:empty) { padding-left: 16px; }
+.menu .line { grid-column: 1 / -1; height: 1px; margin: 3px 1px 5px; background: var(--grey); }
+.menu .selected { background: var(--highlight); color: #fff; }
+.menu .disabled { color: var(--grey); }
+.menu .bold { font-weight: bold; }
+
+/* tick, dot, arrow, minimize, maximize, restore and close side by side */
+.menu :is(.tick, .dot, .minimize, .maximize, .restore, .close)::before, .menu .more::after {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  mask: url("../img/luna/glyphs.png");
+  content: "";
+}
+
+.menu .dot::before { mask-position: -9px 0; }
+.menu .more::after { right: 5px; left: auto; mask-position: -18px 0; }
+.menu .minimize::before { mask-position: -27px 0; }
+.menu .maximize::before { mask-position: -36px 0; }
+.menu .restore::before { mask-position: -45px 0; }
+.menu .close::before { mask-position: -54px 0; }
+
+/* ---------------------------------------------------------------- Internet Explorer and folder windows */
+
+.explorer { display: flex; flex-direction: column; height: 100%; }
+.bars { flex: none; background: var(--face) url("../img/luna/bars.png") bottom / 100% 86px no-repeat; }
+
+.menurow, .toolbar { display: flex; border-bottom: 1px solid #fff; box-shadow: inset 0 -1px #d8d2bd; }
+.menurow { height: 24px; }
+.menubar { display: flex; flex: 1; overflow: hidden; height: 22px; padding: 2px 0 0 1px; }
+.menubar button { flex: none; height: 19px; padding: 2px 8px 4px; }
+.menubar button:hover, .menubar .open { background: var(--highlight); color: #fff; }
+.window:not(.active) .menubar { color: var(--grey); }
+
+.throbber { flex: none; width: 40px; height: 22px; padding-left: 9px; border-left: 1px solid #d8d2bd; background: #fff; }
+.throbber i { display: block; width: 22px; height: 22px; background: url("../img/luna/throbber.png"); }
+.loading .throbber i { animation: throb 3s steps(50) infinite; }
+
+@keyframes throb {
+  to { background-position-y: -1100px; }
+}
+
+.toolbar { height: 40px; padding: 0 0 2px 5px; overflow: hidden; }
+.toolbar hr { flex: none; width: 1px; height: 34px; margin: 2px 2px 0; border: 0; background: #cdc9b0; }
+.tool { display: flex; flex: none; }
+.tool button { display: flex; gap: 4px; align-items: center; height: 38px; border: 3px solid transparent; }
+.tool button:first-child { padding: 0 1px; }
+.tool.named { margin-right: 1px; }
+.tool.named button:first-child { padding-right: 4px; }
+.tool.named button:not(:last-child) { padding-right: 2px; }
+.tool span { margin-top: -2px; }
+.tool:hover button:enabled { border-image: url("../img/luna/tool-hover.png") 3 fill; }
+.tool button:enabled:hover:active { border-image-source: url("../img/luna/tool-press.png"); }
+.tool.on button { border-image: url("../img/luna/tool-press.png") 3 fill !important; }
+.tool button:disabled { color: var(--grey); text-shadow: 1px 1px #fff; }
+
+/* one tool beside the other; normal, hover and off below each other */
+.tool i { width: 24px; height: 24px; background: url("../img/luna/toolbar.png") calc(var(--picture) * -24px) 0; }
+.tool:hover button:enabled i { background-position-y: -24px; }
+.tool button:disabled i { background-position-y: -48px; }
+
+.tool .arrow { width: 16px; padding: 0; }
+.tool.whole .arrow { margin-left: -6px; }
+
+.tool .arrow::before {
+  margin: auto;
+  border: solid transparent;
+  border-width: 3px 3px 0;
+  border-top-color: currentColor;
+  content: "";
+}
+
+.addressbar { display: flex; height: 22px; }
+.addressbar label { flex: none; width: 49px; padding: 4px 0 0 6px; color: #7f7c73; }
+.field { display: flex; flex: 1; min-width: 0; height: 22px; padding: 1px; border: 1px solid #7f9db9; background: #fff; }
+.field img { flex: none; width: 16px; height: 16px; margin: 1px 0 0 1px; }
+.field input { flex: 1; min-width: 0; padding: 1px 0 0 4px; border: 0; outline: 0; background: none; font: inherit; }
+.combo { flex: none; width: 15px; height: 18px; background: url("../img/luna/combo.png"); }
+.combo:hover { background-position-x: -15px; }
+.combo:hover:active { background-position-x: -30px; }
+.go { flex: none; width: 52px; height: 20px; margin: 1px 0 0 5px; padding: 0 0 2px 24px; background: url("../img/luna/go.png") no-repeat; }
+.go:hover { background-position-y: -20px; }
+
+.view { display: flex; flex: 1; min-height: 0; background: #fff; }
+
+/* Internet Explorer gives its tools a little more room. */
+.browser .tool.named { margin-right: 2px; }
+.browser .toolbar hr { margin-left: 3px; }
+
+.browser .view {
+  border: solid;
+  border-width: 2px;
+  border-color: var(--grey) #fff #fff var(--grey);
+  box-shadow: inset 1px 1px #716f64, inset -1px -1px #f1efe2;
+}
+
+.view iframe { width: 100%; height: 100%; }
+
+.statusbar { display: flex; flex: none; height: 23px; background: url("../img/luna/status.png"); }
+.statusbar > span { flex: none; padding: 5px 4px 0 6px; white-space: nowrap; }
+.statusbar > span + span { background: linear-gradient(90deg, #c7c5b2 1px, #fff 0) 0 4px / 2px 17px no-repeat; }
+.statusbar > span:first-child { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.browser .statusbar > span:first-child { padding-left: 25px; background: url("../img/icons/html-16.png") 4px 3px no-repeat; }
+.statusbar .progress { width: 128px; padding: 5px 4px 0 5px; }
+.statusbar .slot { width: 24px; }
+.statusbar .zone { display: flex; gap: 4px; width: 150px; }
+.zone img { margin-top: -2px; }
+
+.progress i {
+  display: block;
+  visibility: hidden;
+  height: 14px;
+  border: 3px solid transparent;
+  border-image: url("../img/luna/progress-frame.png") 3 fill;
+  background: url("../img/luna/progress.png") content-box;
+}
+
+.loading .progress i { visibility: visible; animation: progress 2.5s steps(12) infinite; }
+
+@keyframes progress {
+  from { background-size: 0 100%; }
+}
+
+/* the size grip */
+.browser::after {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(#b8b4a3 1px, transparent 0) 0 0 / 4px 4px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  content: "";
+}
+
+.maximized .browser::after { display: none; }
+
+/* ---------------------------------------------------------------- folders */
+
+.files { position: relative; display: grid; flex: 1; align-content: start; overflow: auto; }
+
+.icons { grid-auto-rows: minmax(75px, auto); grid-template-columns: repeat(auto-fill, 75px); padding: 3px 1px; }
+
+.tiles { grid-auto-rows: 58px; grid-template-columns: repeat(auto-fill, 218px); padding: 5px 0 0 5px; }
+.tiles .icon { flex-direction: row; gap: 1px; width: 214px; padding: 1px 0; text-align: left; }
+.tiles .icon img { width: 48px; height: 48px; margin: 0; }
+.tiles .icon > span { max-width: 165px; }
+.tiles small { display: block; }
+.tiles .selected small { color: inherit; }
+
+.list { grid-auto-flow: column; grid-auto-columns: max-content; grid-template-rows: repeat(auto-fill, 17px); padding: 2px; }
+.list .icon { flex-direction: row; gap: 2px; width: auto; height: 17px; margin-right: 16px; padding: 0; }
+.list .icon img { width: 16px; height: 16px; margin: 0; }
+.list .icon > span { max-width: none; padding-bottom: 1px; }
+
+.thumbnails { grid-auto-rows: minmax(128px, auto); grid-template-columns: repeat(auto-fill, 114px); padding: 6px; }
+.thumbnails .icon { width: 114px; }
+.thumbnails .icon img { box-sizing: content-box; width: 48px; height: 48px; padding: 23px; border: 1px solid #d0d0bf; }
+.thumbnails .icon > span { max-width: 110px; }
+
+.pane {
+  flex: none;
+  width: 210px;
+  padding: 12px 12px 0 13px;
+  overflow: hidden auto;
+  background: linear-gradient(#7ba2e7, #6375d6);
+}
+
+.pane details { margin-bottom: 15px; }
+
+.pane summary {
+  position: relative;
+  height: 25px;
+  padding: 7px 0 0 12px;
+  border-radius: 3px 3px 0 0;
+  outline: 0;
+  background: linear-gradient(90deg, #fff 46%, #c6d3f7);
+  color: #215dc6;
+  font-weight: bold;
+  list-style: none;
+}
+
+.pane summary::after {
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  width: 19px;
+  height: 19px;
+  background: url("../img/luna/collapse.png");
+  content: "";
+}
+
+.pane details:not([open]) summary::after { scale: 1 -1; }
+.pane summary:hover { color: #428eff; }
+.pane details > div { padding: 10px 12px 6px; border: solid #fff; border-width: 0 1px 1px; background: #d6dff7; }
+.pane button { display: flex; gap: 7px; margin-bottom: 4px; color: #215dc6; }
+.pane button:hover { color: #428eff; text-decoration: underline; }
+.pane button img { flex: none; width: 16px; height: 16px; }
+
+/* the folder tree, which can take the place of the blue pane */
+.tree { display: flex; flex: none; flex-direction: column; width: 203px; border-right: 3px solid var(--face); }
+.tree header { display: flex; flex: none; justify-content: space-between; height: 21px; padding: 4px 6px 0; background: var(--face); }
+.tree header button { width: 15px; height: 15px; margin-top: -1px; border: 3px solid transparent; background: #000 content-box; mask: url("../img/luna/glyphs.png") -51px 3px; }
+.tree header button:hover { background-color: #c00; }
+.tree ul { margin: 0; padding: 0 0 0 19px; list-style: none; }
+.tree > ul { flex: 1; overflow: auto; padding: 2px 2px 2px 0; }
+.tree li > button { height: 17px; vertical-align: top; white-space: nowrap; }
+.tree .box { width: 9px; height: 9px; margin: 4px 3px 0 5px; background: url("../img/luna/tree.png"); }
+.tree .box.open { background-position-x: -9px; }
+.tree .box.none { visibility: hidden; }
+.tree > ul > li > .box { display: none; }
+.tree .name img { width: 16px; height: 16px; margin-right: 1px; vertical-align: top; }
+.tree .name span { display: inline-block; height: 17px; padding: 2px 2px 0; }
+.tree .name:hover span { color: var(--highlight); text-decoration: underline; }
+.tree .name.selected span { background: var(--face); color: #000; text-decoration: none; }
+.tree:focus-within .name.selected span { background: var(--highlight); color: #fff; }
+
+/* ---------------------------------------------------------------- Notepad */
+
+.notepad { display: flex; flex-direction: column; height: 100%; }
+.notepad .menubar { flex: none; }
+
+.notepad textarea {
+  flex: 1;
+  min-height: 0;
+  padding: 1px 3px;
+  border: solid;
+  border-width: 2px;
+  border-color: var(--grey) #fff #fff var(--grey);
+  border-radius: 0;
+  outline: 0;
+  box-shadow: inset 1px 1px #716f64, inset -1px -1px #f1efe2;
+  color: #000;
+  font: 13px/13px "Lucida Console", Monaco, monospace;
+  resize: none;
+  overflow: scroll;
+}
+
+.notepad textarea[wrap="soft"] { overflow-x: hidden; }
+
+/* ---------------------------------------------------------------- the taskbar */
+
+#taskbar {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 99999;
+  display: flex;
+  height: 30px;
+  background: url("../img/luna/taskbar.png");
+  color: #fff;
+}
+
+/* normal, hover and pressed below each other */
+#start { flex: none; width: 99px; background: url("../img/luna/start.png"); }
+#start:hover { background-position-y: -30px; }
+#start:is(.open, :active) { background-position-y: -60px; }
+
+#tasks { display: flex; flex: 1; min-width: 0; padding: 3px 0 0 5px; }
+
+.task {
+  display: flex;
+  flex: 0 1 160px;
+  gap: 3px;
+  min-width: 36px;
+  height: 25px;
+  padding-top: 4px;
+  border: solid transparent;
+  border-width: 0 10px;
+  border-image: url("../img/luna/task.png") 0 10 fill;
+}
+
+.task:hover { border-image: url("../img/luna/task-hover.png") 2 fill / 2px; }
+.task:is(.active, :active) { padding: 5px 0 0 1px; border-image: url("../img/luna/task-press.png") 0 10 fill; }
+.task.active:hover { border-image: url("../img/luna/task-press-hover.png") 2 fill / 2px; }
+.task img { flex: none; width: 16px; height: 16px; }
+.task span { overflow: hidden; padding-top: 1px; text-overflow: ellipsis; white-space: nowrap; }
+
+#tray {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 7px 14px 0 11px;
+  border-image: url("../img/luna/tray.png") 0 20 0 28 fill / 0 20px 0 28px;
+}
+
+#speaker { height: 16px; }
+#clock { padding-top: 1px; }
+
+/* ---------------------------------------------------------------- the volume of the sound */
+
+#volume {
+  position: absolute;
+  right: 4px;
+  bottom: 34px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  width: 82px;
+  height: 162px;
+  padding: 8px 0;
+  border: 1px solid;
+  border-color: #f1efe2 #716f64 #716f64 #f1efe2;
+  background: var(--face);
+  box-shadow: inset 1px 1px #fff, inset -1px -1px var(--grey);
+}
+
+#volume label { display: flex; gap: 5px; }
+#level, #mute { margin: 0; appearance: none; }
+#level { flex: 1; width: 21px; min-height: 0; background: none; writing-mode: vertical-lr; direction: rtl; }
+#level::-webkit-slider-runnable-track { width: 4px; margin: 0 8px; border: 1px solid; border-color: #9d9c99 #fff #fff #9d9c99; background: #f1f0ea; }
+#level::-webkit-slider-thumb { width: 21px; height: 11px; margin-left: -9px; background: url("../img/luna/slider.png"); appearance: none; }
+#level::-webkit-slider-thumb:hover { background-position-y: -11px; }
+#level::-webkit-slider-thumb:active { background-position-y: -22px; }
+#level::-moz-range-track { width: 4px; border: 1px solid; border-color: #9d9c99 #fff #fff #9d9c99; background: #f1f0ea; }
+#level::-moz-range-thumb { width: 21px; height: 11px; border: 0; border-radius: 0; background: url("../img/luna/slider.png"); }
+#mute { width: 13px; height: 13px; background: url("../img/luna/check.png"); }
+#mute:checked { background-position-x: -13px; }
+#mute:hover { background-position-y: -13px; }
+#mute:hover:active { background-position-y: -26px; }
+
+/* ---------------------------------------------------------------- the Start menu */
+
+#startmenu { position: absolute; bottom: 30px; left: 0; z-index: 99998; width: 380px; }
+#startmenu header { position: relative; height: 64px; background: url("../img/luna/menu-top.png"); color: #fff; }
+
+#startmenu header span {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  padding: 2px;
+  border-radius: 3px;
+  background: #ccd6eb;
+  box-shadow: 2px 2px 3px rgb(0 0 0 / 35%);
+}
+
+#startmenu header img { display: block; width: 48px; height: 48px; }
+
+#startmenu header b {
+  position: absolute;
+  top: 20px;
+  left: 67px;
+  font: 18.67px/22px "Franklin Gothic Medium", "Libre Franklin", "Arial Narrow", sans-serif;
+  text-shadow: 0.5px 1px 2.5px rgb(0 0 0 / 54%);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 190px 190px;
+  height: 373px;
+  padding-top: 3px;
+  background: url("../img/luna/menu-line.png") no-repeat, url("../img/luna/menu-middle.png");
+}
+
+.columns ul { margin: 0; padding: 3px 0 0; list-style: none; }
+
+.columns a {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  column-gap: 3px;
+  align-content: center;
+  height: 40px;
+  margin: 0 2px 0 6px;
+  padding: 0 1px 0 4px;
+  outline: none;
+  color: #373738;
+  line-height: 13px;
+  text-decoration: none;
+  cursor: default;
+}
+
+.columns a img { grid-row: 1 / 3; width: 32px; height: 32px; }
+.columns a b { align-self: end; }
+.columns a span { overflow: hidden; color: #808080; text-overflow: ellipsis; white-space: nowrap; }
+.columns a:is(:hover, :focus-visible) { background: var(--highlight); }
+.columns a:is(:hover, :focus-visible) :is(b, span) { color: #fff; }
+.columns li:last-child { padding-bottom: 6px; background: url("../img/luna/menu-rule-left.png") no-repeat 2px 100%; }
+
+#startmenu footer {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  height: 41px;
+  padding: 8px 11px 0 0;
+  background: url("../img/luna/menu-bottom.png");
+  color: #fff;
+}
+
+#startmenu footer button { display: flex; gap: 3px; align-items: center; height: 24px; }
+
+/* log off and turn off side by side; normal and hover below each other */
+#startmenu footer i { width: 24px; height: 24px; background: url("../img/luna/menu-end.png"); }
+#startmenu footer button:hover i { background-position-y: -24px; }
+#startmenu footer #turnoff i { background-position-x: -24px; }
+
+/* ---------------------------------------------------------------- the dialogs that end a session */
+
+.fading .scene { filter: url("#fading"); }
+
+.ask { position: absolute; inset: 0; z-index: 100002; }
+
+.ask > div {
+  position: absolute;
+  top: calc((100% - 200px) / 3);
+  left: calc(50% - 157px);
+  width: 314px;
+  height: 200px;
+  border: 1px solid #000;
+  background: #039;
+  color: #fff;
+}
+
+.ask header {
+  height: 43px;
+  padding: 10px 0 0 12px;
+  background: url("../img/luna/session-flag.png") 260px 1px no-repeat;
+  font: 20px/24px "Franklin Gothic Medium", "Libre Franklin", Tahoma, sans-serif;
+}
+
+.ask main {
+  display: flex;
+  justify-content: space-evenly;
+  height: 113px;
+  padding: 38px 0.5px 0 2.5px;
+  background:
+    linear-gradient(90deg, #3c64b6, #d8e6fa 40%, #4a6fba) 0 0 / 100% 2px no-repeat,
+    url("../img/luna/session-body.png") 0 2px no-repeat,
+    #0f40a4;
+}
+
+.ask main button { position: relative; align-self: start; width: 33px; font-weight: bold; text-align: center; cursor: pointer; }
+
+/* one button beside the other; normal, hover and pressed below each other */
+.ask i { display: block; height: 33px; margin-bottom: 8px; background: url("../img/luna/session.png") calc(var(--picture) * -33px) 0; }
+.ask main button > span:not(.balloon) { display: block; margin: 0 -26px; }
+.ask main button:is(:hover, :focus-visible) i { background-position-y: -33px; }
+.ask main button:hover:active i { background-position-y: -66px; }
+.ask footer { height: 42px; padding: 12px 9px 0 0; text-align: right; }
+.ask .push { min-width: 60px; height: 20px; color: #000; }
+
+.balloon {
+  position: absolute;
+  top: 54px;
+  left: 0;
+  z-index: 1;
+  visibility: hidden;
+  width: max-content;
+  max-width: 301px;
+  padding: 10px 11px 9px;
+  border: 1px solid #000;
+  border-radius: 7px;
+  background: #ffffe1;
+  box-shadow: 3px 3px 3px -1px rgb(0 0 0 / 50%);
+  color: #000;
+  font-weight: normal;
+  text-align: left;
+  white-space: pre-line;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* the tip of the balloon */
+.balloon::before {
+  position: absolute;
+  bottom: 100%;
+  left: 15px;
+  width: 21px;
+  height: 20px;
+  border-left: 1px solid #000;
+  background: linear-gradient(to top right, #ffffe1 calc(50% - 1px), #000 0 50%, transparent 0);
+  content: "";
+}
+
+.balloon b { display: block; margin-bottom: 17px; }
+.ask button:hover .balloon { visibility: visible; opacity: 1; transition: visibility 0s 0.6s, opacity 0.25s 0.6s; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0s !important; transition: none !important; }
+}

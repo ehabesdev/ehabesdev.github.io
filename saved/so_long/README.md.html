@@ -1,0 +1,212 @@
+<div id="file" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">👾 So Long 🚀</h1><a id="user-content--so-long-" class="anchor" aria-label="Permalink: 👾 So Long 🚀" href="#-so-long-"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="https://www.42kocaeli.com.tr" rel="nofollow"><img src="https://camo.githubusercontent.com/2bea58ca9b7889e49b30830926982fca9dbceaa14409fb6153edc237cf1eb163/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f34325f4f6b756c752d50726f6a6573692d3030626162633f7374796c653d666f722d7468652d6261646765266c6f676f3d3432" alt="42 Intra Badge" data-canonical-src="https://img.shields.io/badge/42_Okulu-Projesi-00babc?style=for-the-badge&amp;logo=42" style="max-width: 100%;"></a> <a href="https://en.wikipedia.org/wiki/C_(programming_language)" rel="nofollow"><img src="https://camo.githubusercontent.com/6de1f216360f15d1d9e50ce22a2ab767d9ef7fc445b3536190cd1b860d7dbcb8/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f44696c2d432d626c75653f7374796c653d666f722d7468652d6261646765266c6f676f3d63" alt="Language" data-canonical-src="https://img.shields.io/badge/Dil-C-blue?style=for-the-badge&amp;logo=c" style="max-width: 100%;"></a></p>
+<p dir="auto">Bu repo, 42 okulları müfredatının bir parçası olan <code>so_long</code> projesini içerir. MiniLibX grafik kütüphanesi kullanılarak C dilinde yazılmış basit bir 2D oyundur. Amacımız, haritadaki tüm toplanabilir öğeleri (💎) toplayıp çıkış kapısına (🚪) ulaşmak!</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">🎯 Oyunun Amacı</h2><a id="user-content--oyunun-amacı" class="anchor" aria-label="Permalink: 🎯 Oyunun Amacı" href="#-oyunun-amacı"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Oyundaki sevimli karakterimizi ( P ) kontrol ederek:</p>
+<ol dir="auto">
+<li>Haritadaki tüm koleksiyon öğelerini ( C - 💎 ) topla.</li>
+<li>Tüm öğeler toplandıktan sonra çıkış kapısını ( E - 🚪 ) bul ve oraya ulaş.</li>
+<li>Duvarlara ( 1 - 🧱 ) çarpmamaya dikkat et!</li>
+<li>En az hamle ile oyunu bitirmeye çalış! 🏆</li>
+</ol>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">✅ Temel Özellikler</h2><a id="user-content--temel-özellikler" class="anchor" aria-label="Permalink: ✅ Temel Özellikler" href="#-temel-özellikler"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>🗺️ Harita Okuma ve Doğrulama:</strong> <code>.ber</code> uzantılı harita dosyalarını okur ve kurallara uygunluğunu kontrol eder (dikdörtgen mi, duvarlarla çevrili mi, P, E, C elemanları doğru sayıda mı vb.).</li>
+<li><strong>🖼️ Grafiksel Gösterim:</strong> MiniLibX kütüphanesi ile oyun haritasını, karakteri, duvarları, toplanabilirleri ve çıkışı ekranda gösterir.</li>
+<li><strong>🕹️ Oyuncu Kontrolü:</strong> Klavye (W, A, S, D) ile oyuncu hareketlerini yönetir.</li>
+<li><strong>💎 Toplanabilirlik Mekanizması:</strong> Oyuncunun 'C' karakterlerinin üzerinden geçerek onları toplamasını sağlar.</li>
+<li><strong>🚪 Çıkış Mekanizması:</strong> Tüm 'C'ler toplandıktan sonra 'E' kapısını aktif hale getirir ve oyuncunun oyunu kazanmasını sağlar.</li>
+<li><strong>📊 Hamle Sayacı:</strong> Oyuncunun yaptığı hamle sayısını terminalde gösterir.</li>
+<li><strong>🎉 Başarılı Bitiş Ekranı:</strong> Oyun başarıyla tamamlandığında özel bir tebrik mesajı gösterir.</li>
+<li><strong>❌ Temiz Çıkış:</strong> ESC tuşu veya pencere kapatma butonu ile programı düzgün bir şekilde sonlandırır, ayrılan belleği serbest bırakır.</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">🗺️ Harita Formatı (<code>.ber</code>)</h2><a id="user-content-️-harita-formatı-ber" class="anchor" aria-label="Permalink: 🗺️ Harita Formatı (.ber)" href="#️-harita-formatı-ber"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Oyun, <code>.ber</code> uzantılı dosyalarla tanımlanan haritaları kullanır. Haritalar şu kurallara uymalıdır:</p>
+<ol dir="auto">
+<li><strong>Dikdörtgen Olmalı:</strong> Haritanın her satırı aynı uzunlukta olmalıdır.</li>
+<li><strong>Kapalı Olmalı:</strong> Haritanın etrafı tamamen duvarlarla ('1') çevrili olmalıdır.</li>
+<li><strong>Karakterler:</strong> Yalnızca şu karakterleri içerebilir:
+<ul dir="auto">
+<li><code>1</code>: Duvar 🧱</li>
+<li><code>0</code>: Boş Alan (Zemin) ⬜</li>
+<li><code>C</code>: Toplanabilir Öğe 💎</li>
+<li><code>E</code>: Çıkış Kapısı 🚪</li>
+<li><code>P</code>: Oyuncu Başlangıç Noktası 👾</li>
+</ul>
+</li>
+<li><strong>Eleman Sayıları:</strong>
+<ul dir="auto">
+<li>Tam olarak <strong>bir</strong> tane 'P' (Oyuncu) olmalıdır.</li>
+<li>Tam olarak <strong>bir</strong> tane 'E' (Çıkış) olmalıdır.</li>
+<li>En az <strong>bir</strong> tane 'C' (Toplanabilir) olmalıdır.</li>
+</ul>
+</li>
+</ol>
+<p dir="auto"><strong>Örnek Geçerli Harita:</strong></p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="11111111
+1P0C00E1
+10111001
+10C100C1
+11111111"><pre lang="ber" class="notranslate"><code>11111111
+1P0C00E1
+10111001
+10C100C1
+11111111
+</code></pre></div>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">📚 Bu Projede Pekiştirilen Beceriler</h2><a id="user-content--bu-projede-pekiştirilen-beceriler" class="anchor" aria-label="Permalink: 📚 Bu Projede Pekiştirilen Beceriler" href="#-bu-projede-pekiştirilen-beceriler"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Bu proje, 42 müfredatı kapsamında aşağıdaki temel programlama ve problem çözme becerilerini pekiştirmeyi amaçlamaktadır:</p>
+<ul dir="auto">
+<li><strong>🖥️ Grafik Programlama (MiniLibX):</strong>
+<ul dir="auto">
+<li>Pencere yönetimi (oluşturma, kapatma).</li>
+<li>Görsel (sprite) yükleme ve ekrana çizdirme (<code>.xpm</code> dosyaları).</li>
+<li>Klavye ve pencere olaylarını (event) yönetme (tuş basımları, pencere kapanması, yeniden çizim).</li>
+</ul>
+</li>
+<li><strong>📄 Dosya Okuma ve İşleme:</strong>
+<ul dir="auto">
+<li>Harita (<code>.ber</code>) dosyalarını açma, satır satır okuma (<code>get_next_line</code>).</li>
+<li>Okunan veriyi yorumlayarak oyun haritasını oluşturma.</li>
+</ul>
+</li>
+<li><strong>🧠 Algoritma ve Mantık:</strong>
+<ul dir="auto">
+<li>Harita doğrulama algoritmaları (duvar kontrolü, eleman sayısı ve türü kontrolü).</li>
+<li>Oyuncu hareket mantığı ve basit çarpışma (duvar) kontrolü.</li>
+<li>Oyun durumu yönetimi (toplanabilir sayımı, kazanma koşulu).</li>
+</ul>
+</li>
+<li><strong>💾 Bellek Yönetimi:</strong>
+<ul dir="auto">
+<li>Dinamik bellek ayırma (<code>malloc</code>) ve serbest bırakma (<code>free</code>) (harita matrisi, MiniLibX nesneleri vb. için).</li>
+<li>Bellek sızıntılarını önleme (özellikle <code>exit_game</code> fonksiyonunda).</li>
+</ul>
+</li>
+<li><strong>🧩 Modüler Programlama:</strong>
+<ul dir="auto">
+<li>Kodun farklı işlevlere göre (<code>src/</code> altındaki <code>.c</code> dosyaları) mantıksal olarak ayrılması.</li>
+<li>Header dosyaları (<code>.h</code>) ile fonksiyon prototiplerinin ve yapı tanımlarının düzenlenmesi.</li>
+</ul>
+</li>
+<li><strong>🔧 Hata Yönetimi:</strong>
+<ul dir="auto">
+<li>Fonksiyon dönüş değerlerini kontrol etme (örn: <code>mlx_init</code>, <code>mlx_new_window</code>, dosya açma).</li>
+<li>Anlaşılır hata mesajları (<code>error_handler</code>) gösterme ve programı güvenli bir şekilde sonlandırma.</li>
+</ul>
+</li>
+<li><strong>⚙️ Derleme Süreci:</strong>
+<ul dir="auto">
+<li><code>Makefile</code> kullanarak projenin derlenmesi ve bağımlılıkların (Libft, MiniLibX vb.) yönetilmesi.</li>
+</ul>
+</li>
+<li><strong>📚 Kütüphane Kullanımı:</strong>
+<ul dir="auto">
+<li>Kendi yazdığımız <code>Libft</code>, <code>ft_printf</code>, <code>get_next_line</code> gibi kütüphaneleri projeye entegre etme ve etkin kullanma.</li>
+<li>Harici (MiniLibX) bir kütüphanenin fonksiyonlarını anlama ve kullanma.</li>
+</ul>
+</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">🛠️ Kurulum ve Derleme</h2><a id="user-content-️-kurulum-ve-derleme" class="anchor" aria-label="Permalink: 🛠️ Kurulum ve Derleme" href="#️-kurulum-ve-derleme"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Projeyi derlemek için sisteminizde <code>make</code> ve C derleyicisinin (örn: <code>gcc</code>) kurulu olması gerekir. Ayrıca MiniLibX kütüphanesinin de sisteminizde ayarlı olması önemlidir (42 ortamlarında genellikle hazırdır).</p>
+<ol dir="auto">
+<li>
+<p dir="auto"><strong>Repoyu Klonla:</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone git@github.com:ehabesdev/so_long.git so_long
+cd so_long"><pre>git clone git@github.com:ehabesdev/so_long.git so_long
+<span class="pl-c1">cd</span> so_long</pre></div>
+</li>
+<li>
+<p dir="auto"><strong>Derle:</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="make"><pre>make</pre></div>
+<p dir="auto">Bu komut, gerekli kütüphaneleri (Libft, ft_printf, get_next_line, MiniLibX) ve ana oyun programını derleyecektir.</p>
+</li>
+</ol>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">🚀 Kullanım</h2><a id="user-content--kullanım" class="anchor" aria-label="Permalink: 🚀 Kullanım" href="#-kullanım"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Derleme başarılı olduktan sonra, oyunu çalıştırmak için yürütülebilir dosyaya argüman olarak bir harita dosyası vermeniz yeterlidir:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./so_long maps/map.ber"><pre>./so_long maps/map.ber</pre></div>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">⌨️ Kontroller</h2><a id="user-content-️-kontroller" class="anchor" aria-label="Permalink: ⌨️ Kontroller" href="#️-kontroller"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>W</strong>: Yukarı Hareket <strong>⬆️</strong></li>
+<li><strong>A</strong>: Sola Hareket <strong>⬅️</strong></li>
+<li><strong>S</strong>: Aşağı Hareket <strong>⬇️</strong></li>
+<li><strong>D</strong>: Sağa Hareket <strong>➡️</strong></li>
+<li><strong>ESC</strong>: Oyundan Çıkış ❌</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">📁 Proje Yapısı</h2><a id="user-content--proje-yapısı" class="anchor" aria-label="Permalink: 📁 Proje Yapısı" href="#-proje-yapısı"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="so_long/
+├── assets/         # Görsel dosyaları (.xpm)
+│   ├── player.xpm
+│   ├── wall.xpm
+│   ├── collectible.xpm
+│   ├── exit.xpm
+│   └── floor.xpm
+├── include/        # Header dosyası
+│   └── so_long.h
+├── libs/           # Kullanılan harici ve kişisel kütüphaneler
+│   ├── ft_printf/
+│   ├── get_next_line/
+│   ├── libft/
+│   └── minilibx/
+├── maps/           # Harita dosyaları (.ber)
+│   └── map.ber
+│   └── big_map.ber
+│   └── miss_map.ber
+│   └── ...
+├── src/            # Kaynak kod dosyaları
+│   ├── main.c
+│   ├── graphics.c
+│   ├── game_manager.c
+│   ├── map_read.c
+│   ├── map_validate.c
+│   ├── map_validate_structure.c
+│   ├── output.c
+│   ├── setup.c
+│   ├── game_init.c
+│   ├── map_path_validate.c
+│   └── validate_map_file.c
+├── Makefile        # Derleme ve temizleme script'i
+└── README.md       # Bu dosya!"><pre lang="text" class="notranslate"><code>so_long/
+├── assets/         # Görsel dosyaları (.xpm)
+│   ├── player.xpm
+│   ├── wall.xpm
+│   ├── collectible.xpm
+│   ├── exit.xpm
+│   └── floor.xpm
+├── include/        # Header dosyası
+│   └── so_long.h
+├── libs/           # Kullanılan harici ve kişisel kütüphaneler
+│   ├── ft_printf/
+│   ├── get_next_line/
+│   ├── libft/
+│   └── minilibx/
+├── maps/           # Harita dosyaları (.ber)
+│   └── map.ber
+│   └── big_map.ber
+│   └── miss_map.ber
+│   └── ...
+├── src/            # Kaynak kod dosyaları
+│   ├── main.c
+│   ├── graphics.c
+│   ├── game_manager.c
+│   ├── map_read.c
+│   ├── map_validate.c
+│   ├── map_validate_structure.c
+│   ├── output.c
+│   ├── setup.c
+│   ├── game_init.c
+│   ├── map_path_validate.c
+│   └── validate_map_file.c
+├── Makefile        # Derleme ve temizleme script'i
+└── README.md       # Bu dosya!
+</code></pre></div>
+<hr>
+<p dir="auto"><em>So Long, and Thanks for All the Fish!</em> 🐬</p>
+</article></div>

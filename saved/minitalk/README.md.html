@@ -1,0 +1,69 @@
+<div id="file" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">💬 Minitalk</h1><a id="user-content--minitalk" class="anchor" aria-label="Permalink: 💬 Minitalk" href="#-minitalk"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><strong>Minitalk</strong>, Unix sinyalleri kullanarak prosesler arası iletişim (IPC) üzerine odaklanan bir projedir. Sinyaller gönderip alarak birbirleriyle iletişim kurabilen bir istemci ve sunucu programı oluşturmayı içerir.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">⚙️ Nasıl Çalışır?</h2><a id="user-content-️-nasıl-çalışır" class="anchor" aria-label="Permalink: ⚙️ Nasıl Çalışır?" href="#️-nasıl-çalışır"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">İstemci programı, girdi olarak bir mesaj ve sunucunun işlem kimliğini (PID) alır. Ardından, mesajın her karakterini ikili gösterimine kodlar. İkili gösterimdeki her bit için istemci, sunucuya belirli bir sinyal gönderir (örneğin, 0 için SIGUSR1, 1 için SIGUSR2).</p>
+<p dir="auto">Sunucu programı, gelen sinyalleri dinleyen bir sinyal işleyicisine sahiptir. Alınan sinyalleri çözer, karakterleri yeniden oluşturur ve sonunda tüm mesajı yazdırır.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">📁 Proje Yapısı</h2><a id="user-content--proje-yapısı" class="anchor" aria-label="Permalink: 📁 Proje Yapısı" href="#-proje-yapısı"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>client.c:</strong> İstemci programının uygulanması.</li>
+<li><strong>server.c:</strong> Sunucu programının uygulanması.</li>
+<li><strong>libft/:</strong> Projede kullanılan standart C kütüphane fonksiyonlarının özel uygulamalarını içeren bir dizin.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">🚀 Başlarken</h2><a id="user-content--başlarken" class="anchor" aria-label="Permalink: 🚀 Başlarken" href="#-başlarken"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li>
+<p dir="auto"><strong>Depoyu klonlayın:</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone git@github.com:ehabesdev/minitalk.git
+"><pre>git clone git@github.com:ehabesdev/minitalk.git
+</pre></div>
+</li>
+<li>
+<p dir="auto"><strong>Programları derleyin:</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="make"><pre>make</pre></div>
+</li>
+<li>
+<p dir="auto"><strong>Sunucuyu çalıştırın:</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./server"><pre>./server</pre></div>
+<p dir="auto">Bu, sunucunun işlem kimliğini (PID) konsola yazdıracaktır.</p>
+</li>
+<li>
+<p dir="auto"><strong>İstemciyi çalıştırın:</strong></p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="./client &lt;server_PID&gt; &lt;message&gt;
+'&lt;server_PID&gt; yerine sunucunun gerçek PID sini ve &lt;message&gt; yerine göndermek istediğiniz mesajı yazın.'"><pre>./client <span class="pl-k">&lt;</span>server_PID<span class="pl-k">&gt;</span> <span class="pl-k">&lt;</span>message<span class="pl-k">&gt;</span>
+<span class="pl-s"><span class="pl-pds">'</span>&lt;server_PID&gt; yerine sunucunun gerçek PID sini ve &lt;message&gt; yerine göndermek istediğiniz mesajı yazın.<span class="pl-pds">'</span></span></pre></div>
+</li>
+</ol>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">✏️ Kullanım Örneği</h1><a id="user-content-️-kullanım-örneği" class="anchor" aria-label="Permalink: ✏️ Kullanım Örneği" href="#️-kullanım-örneği"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="# Sunucuyu çalıştırın ./server
+# Çıktı: process id: 12345
+# İstemciyi çalıştırın ./client 12345 &quot;Merhaba dünya!&quot;"><pre><span class="pl-c"><span class="pl-c">#</span> Sunucuyu çalıştırın ./server</span>
+<span class="pl-c"><span class="pl-c">#</span> Çıktı: process id: 12345</span>
+<span class="pl-c"><span class="pl-c">#</span> İstemciyi çalıştırın ./client 12345 "Merhaba dünya!"</span></pre></div>
+<p dir="auto">Sunucu daha sonra alınan mesajı çıktı olarak verecektir:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="Merhaba dünya!"><pre>Merhaba dünya<span class="pl-k">!</span></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">✨ Özellikler</h2><a id="user-content--özellikler" class="anchor" aria-label="Permalink: ✨ Özellikler" href="#-özellikler"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Sinyaller kullanarak temel IPC.</li>
+<li>Karakter kodlama ve çözme.</li>
+<li>Özel kütüphane fonksiyonları (libft).</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">🤔 Karşılaşılan Zorluklar</h2><a id="user-content--karşılaşılan-zorluklar" class="anchor" aria-label="Permalink: 🤔 Karşılaşılan Zorluklar" href="#-karşılaşılan-zorluklar"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>Sinyal İşleme:</strong> Unix'te sinyal işleme mekanizmalarını anlama ve uygulama.</li>
+<li><strong>Senkronizasyon:</strong> Veri bozulmasını önlemek için istemci ve sunucu arasında uygun senkronizasyon sağlama.</li>
+<li><strong>Hata İşleme:</strong> Beklenmeyen durumlarla başa çıkmak için güçlü hata işleme uygulama.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">💡 Öğrenme Çıktıları</h2><a id="user-content--öğrenme-çıktıları" class="anchor" aria-label="Permalink: 💡 Öğrenme Çıktıları" href="#-öğrenme-çıktıları"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>Prosesler Arası İletişim:</strong> IPC kavramlarını ve tekniklerini daha derinlemesine anlama.</li>
+<li><strong>Unix Sinyalleri:</strong> Prosesler arasında iletişim için Unix sinyallerinin nasıl kullanılacağını öğrenme.</li>
+<li><strong>C Programlama:</strong> Özellikle bit manipülasyonu ve sinyal işleme gibi alanlarda C programlama becerilerini geliştirme.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">📜 Lisans</h2><a id="user-content--lisans" class="anchor" aria-label="Permalink: 📜 Lisans" href="#-lisans"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Bu proje MIT Lisansı altında lisanslanmıştır - ayrıntılar için LICENSE dosyasına bakın.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">🙏 Teşekkürler</h2><a id="user-content--teşekkürler" class="anchor" aria-label="Permalink: 🙏 Teşekkürler" href="#-teşekkürler"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>Bu proje üzerinde çalışma fırsatı sağladığı için 42 Okulu'na teşekkürler.</li>
+<li>Kavramları anlamama yardımcı olan çevrimiçi kaynaklara ve öğreticilere teşekkürler.</li>
+</ul>
+</article></div>

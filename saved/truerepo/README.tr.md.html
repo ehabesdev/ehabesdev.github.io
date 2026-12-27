@@ -1,0 +1,202 @@
+<div id="file" class="md" data-path="README.tr.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 align="center" class="heading-element" dir="auto">TrueRepo</h1><a id="user-content-truerepo" class="anchor" aria-label="Permalink: TrueRepo" href="#truerepo"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p align="center" dir="auto">
+  <b>Bulduğunuz GitHub projesi asıl proje mi?</b><br>
+  TrueRepo benzer depoları bulur ve kanıtlarıyla gösterir.
+</p>
+<p align="center" dir="auto">
+  <a href="https://github.com/ehabesdev/truerepo/actions/workflows/tests.yml"><img alt="Testler" src="https://github.com/ehabesdev/truerepo/actions/workflows/tests.yml/badge.svg" style="max-width: 100%;"></a>
+  <a href="pyproject.toml"><img alt="Python 3.10 veya üstü" src="https://camo.githubusercontent.com/39b9400279475651ea14ab4b7aa58d6cea989f98dacd1da89900516519911773/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f707974686f6e2d332e31302532422d333737366162" data-canonical-src="https://img.shields.io/badge/python-3.10%2B-3776ab" style="max-width: 100%;"></a>
+  <a href="LICENSE"><img alt="MIT lisansı" src="https://camo.githubusercontent.com/64886866b95612add653c8123ec79faa50daac683c0940f51f9109385b8768c2/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6973616e732d4d49542d326561343466" data-canonical-src="https://img.shields.io/badge/lisans-MIT-2ea44f" style="max-width: 100%;"></a>
+</p>
+<p align="center" dir="auto"><a href="README.md">English</a> · <b>Türkçe</b></p>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="docs/check.tr.gif"><img src="docs/check.tr.gif" width="820" alt="Terminalde bir proje için truerepo check komutu çalışıyor. TrueRepo aynı adı taşıyan bir depo buluyor: 480 yerine 3 kaynak dosyası var, kontrol edilen projeyle ortak dosyası veya geçmişi yok ve kendi indirme bağlantısını sunuyor." data-animated-image="" style="max-width: 100%;"></a>
+  <br>
+  <sub>Kurgusal depolarla programın gerçek çıktısı. Bekleme süresi kısaltıldı.</sub>
+</p>
+<p dir="auto">Bir proje popüler olunca aynı adla başka depolar da açılır. Çoğu sıradan bir kopyadır ya da
+yalnızca aynı adı taşır. Birkaçı ise neredeyse hiç kod içermez, ama kendi indirme bağlantısını
+sunar. Bilinen yazılımların benzerleri
+<a href="https://arcticwolf.com/resources/blog/fake-github-repositories-deliver-boryptgrab-lineage-infostealer/" rel="nofollow">zararlı yazılım yaymak</a>
+için de kullanıldı. TrueRepo bulguları yan yana koyar; böylece bir şey çalıştırmadan önce
+depoları birbirinden ayırt edebilirsiniz.</p>
+<p dir="auto">TrueRepo Aralık 2026'nın sonunda, 26 Kasım'dan beri açılan ve en çok yıldız alan 100 projeyi
+<a href="docs/accuracy.tr.md">kontrol etti</a>:</p>
+<ul dir="auto">
+<li>82 projeyi en az bir başka depo bütünüyle ya da kısmen kopyalamıştı; çatallar (fork)
+sayılmadı.</li>
+<li>20 projenin böyle bir kopyası kendi indirme bağlantısını sunuyor, ama README'sinde ya da
+açıklamasında asıl projeyi kaynak olarak belirtmiyordu.</li>
+<li>5 projenin aynı adı taşıyan, neredeyse boş ve kendi indirme bağlantısını sunan bir benzeri
+vardı.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Hızlı başlangıç</h2><a id="user-content-hızlı-başlangıç" class="anchor" aria-label="Permalink: Hızlı başlangıç" href="#hızlı-başlangıç"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Python 3.10 veya üstü ile git 2.34 veya üstü gerekir. Başka bir şey kurmanız gerekmez.</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="pip install git+https://github.com/ehabesdev/truerepo
+truerepo check sahip/ad"><pre>pip install git+https://github.com/ehabesdev/truerepo
+truerepo check sahip/ad</pre></div>
+<p dir="auto">Emin olmadığınız projenin adını yazın. Çıktı, o projenin kendi bilgileriyle başlar. Ona
+benzeyen, ama daha eski ve daha çok yıldızlı projeler varsa en çok üçünün adı sonuçlardan önce
+yazar: Asıl proje bunlardan biri olabilir.</p>
+<p dir="auto">Bir kontrol birkaç dakika, çok büyük veya çok kopyalanmış projelerde on dakikaya kadar sürer.
+Bütün verileri JSON olarak almak için <code>--json</code> ekleyin. Programın çıktısı İngilizcedir.</p>
+<p dir="auto"><code>truerepo</code> komutu bulunamazsa <code>python -m truerepo</code> yazın. pip, Debian'da, Ubuntu'da veya
+Homebrew ile <code>externally-managed-environment</code> hatası verirse yerine
+<a href="https://pipx.pypa.io/stable/" rel="nofollow">pipx</a> kullanın:
+<code>pipx install git+https://github.com/ehabesdev/truerepo</code>.</p>
+<p dir="auto">TrueRepo, PyPI'de yayımlanmıyor. Orada bu adla bir paket görürseniz bizim değildir.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Kod içinde arama</h3><a id="user-content-kod-içinde-arama" class="anchor" aria-label="Permalink: Kod içinde arama" href="#kod-içinde-arama"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Bazı kopyaların adı, README'si ve geçmişi yenidir. TrueRepo bunların bir kısmını kodlarında
+geçen sözcüklerden bulabilir; ancak GitHub, kod aramasına yalnızca oturum açmış kullanıcılar
+için izin verir. Bunun için <a href="https://github.com/settings/personal-access-tokens/new">bir erişim anahtarı (token)
+oluşturun</a>; anahtara hiçbir izin
+vermeniz gerekmez. TrueRepo'yu başlatmadan önce anahtarı aynı terminalde tanımlayın. Linux ve
+macOS'te:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="export GITHUB_TOKEN=github_pat_..."><pre><span class="pl-k">export</span> GITHUB_TOKEN=github_pat_...</pre></div>
+<p dir="auto">PowerShell'de:</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="$env:GITHUB_TOKEN = &quot;github_pat_...&quot;"><pre><span class="pl-smi">$<span class="pl-c1">env:</span>GITHUB_TOKEN</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>github_pat_...<span class="pl-pds">"</span></span></pre></div>
+<p dir="auto">TrueRepo, anahtarı yalnızca GitHub'ın API'sine gönderir. Anahtar yoksa bu aramayı atlar ve bunu
+belirtir.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Neleri karşılaştırır?</h2><a id="user-content-neleri-karşılaştırır" class="anchor" aria-label="Permalink: Neleri karşılaştırır?" href="#neleri-karşılaştırır"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>Dosyalar:</strong> eski sürümler dâhil bire bir aynı içerikler ve eşleşen dosya adları</li>
+<li><strong>Geçmiş:</strong> ortak commit'ler, en eski commit ve geçmişi farklı olan eski etiketler (tag)</li>
+<li><strong>README:</strong> ortak metin, yeni indirme ve iletişim bağlantıları, kontrol ettiğiniz projeye
+verilen bağlantılar</li>
+<li><strong>Lisans dosyaları:</strong> kontrol ettiğiniz projeyi veya telif hakkı sahibini belirtip
+belirtmedikleri</li>
+<li><strong>Açılış tarihi:</strong> GitHub belirler, ama yalnızca bir ipucudur; projeler taşınır, eski depolar
+yeniden kullanılır</li>
+</ul>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="docs/copy.tr.gif"><img src="docs/copy.tr.gif" width="820" alt="Terminalde, kendi indirme bağlantısını sunan bir proje için truerepo check komutu çalışıyor. TrueRepo daha eski ve daha çok yıldızlı başka bir projenin adını veriyor. 470 dosya bire bir aynı ve commit tarihlerine göre dosyalar önce öteki projedeydi." data-animated-image="" style="max-width: 100%;"></a>
+  <br>
+  <sub>Kurgusal bir örnek daha: Bu kez kontrol edilen proje kopya.</sub>
+</p>
+<p dir="auto">TrueRepo hiçbir deponun kodunu çalıştırmaz, hiçbir indirme bağlantısını açmaz ve yalnızca
+GitHub'a bağlanır.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Sonuç grupları</h2><a id="user-content-sonuç-grupları" class="anchor" aria-label="Permalink: Sonuç grupları" href="#sonuç-grupları"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Her benzer depo aşağıdaki gruplardan yalnızca birine girer; en önemli grup en üsttedir.
+Program bu grupları İngilizce ve daha uzun başlıklarla yazar, kontrol ettiğiniz projeye de
+"the checked project" der.</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Grup</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Az kaynak dosyası, kendi indirme bağlantısı</td>
+<td>Adı aynı ve kendi indirme bağlantısı var, ama kaynak dosyası en çok beş</td>
+</tr>
+<tr>
+<td>Kopya, yeni indirme bağlantısı</td>
+<td>İndirme bağlantısı eklemiş, ama kontrol ettiğiniz projeye bağlantı eklememiş</td>
+</tr>
+<tr>
+<td>Kaynağını belirten kopya, yeni indirme bağlantısı</td>
+<td>İndirme bağlantısı eklemiş ve kontrol ettiğiniz projeyi belirtmiş</td>
+</tr>
+<tr>
+<td>Hangisi asıl, belli değil</td>
+<td>Ortak içeriği var, ama daha eski veya daha çok yıldızlı; kopya olan, kontrol ettiğiniz proje olabilir</td>
+</tr>
+<tr>
+<td>Kopya</td>
+<td>Dosyaları, geçmişi veya README metni ortak; kendine ait bir indirme bağlantısı bulunamadı</td>
+</tr>
+<tr>
+<td>Karar verilemedi</td>
+<td>Bulgular çelişkiliydi veya okunamadı; program nedenini yazar</td>
+</tr>
+<tr>
+<td>Ortak dosya az veya yok</td>
+<td>Adı veya konusu benziyor; yine de çok değiştirilmiş bir kopya olabilir</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Bazı sonuçlar kontrol ettiğiniz projeden değil, daha eski bir projeden gelmiş olabilir. TrueRepo
+bunları işaretler ve kendi gruplarının sonunda gösterir. İki durum vardır:</p>
+<ul dir="auto">
+<li>Ortak commit'lerin hepsi, kontrol ettiğiniz projeden daha eski ve daha çok yıldızlı başka bir
+sonuçta da bulunur. Böyle birden çok sonuç varsa projeyle en çok ortak commit'i olan esas
+alınır.</li>
+<li>Ortak commit yoktur, ama bire bir aynı dosyaların hepsi, kontrol ettiğiniz projeden daha eski
+başka bir sonuçta da bulunur ve commit tarihlerine göre bu dosyaların çoğu projeden önce
+oradaydı.</li>
+</ul>
+<p dir="auto">"Hangisi asıl, belli değil" grubundaki bir sonuç asıl projenin kendisi olabilir. Bu yüzden ancak
+öteki sonucun yıldızı ondan çoksa işaretlenir.</p>
+<p dir="auto">Bu sonuçlar suçlama değildir. Lisanslar kopyalamaya çoğu zaman izin verir; çatallar (fork),
+uyarlamalar ve ad benzerlikleri olağandır. Karar vermeden önce kanıtlara bakın. Bir depo
+zararlı görünüyorsa sunduğu dosyayı çalıştırmayın ve depoyu
+<a href="https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam">GitHub'a bildirin</a>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Toplu tarama</h2><a id="user-content-toplu-tarama" class="anchor" aria-label="Permalink: Toplu tarama" href="#toplu-tarama"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="truerepo scan --since 2026-11-26 --limit 100 --out data"><pre>truerepo scan --since 2026-11-26 --limit 100 --out data</pre></div>
+<p dir="auto">Bu komut, o günden beri açılan ve en çok yıldız alan 100 projeyi kontrol eder; sonuçları
+<code>report.md</code> ve <code>report.json</code> dosyalarına yazar. Farklı projelerin benzerleri aynı iletişim
+bağlantısını, README metnini veya commit başlıklarını paylaşıyorsa bunu da gösterir. 26 Aralık
+taramasında neredeyse boş beş benzerin birbiriyle ilgisi böyle ortaya çıktı: Her biri başka bir
+projeye benziyor, ama beşinde de aynı 11 commit başlığı var; yalnızca başlıklarda geçen proje adı
+değişiyor. Dördünün README'sinde ortak satırlar da var ve dördü de aynı Telegram adresini veriyor.</p>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="docs/scan.tr.gif"><img src="docs/scan.tr.gif" width="820" alt="TrueRepo dört projeyi tarayıp bir rapor yazıyor. Rapordaki tablo her gruptaki depoları sayıyor. Altında, üç ayrı projenin neredeyse boş üç benzerinin kendi indirme bağlantısını sunduğu ve aynı iletişim adresini verdiği görülüyor." data-animated-image="" style="max-width: 100%;"></a>
+  <br>
+  <sub>Dört projelik kurgusal bir tarama. Bekleme süresi kısaltıldı.</sub>
+</p>
+<p dir="auto">100 projeyi kontrol etmek üç dört saat sürer. İstediğiniz zaman durdurabilirsiniz: Aynı komut
+kaldığı yerden devam eder. Tarama bittikten sonra aynı komut yalnızca raporda "Not fully read"
+diye yazan depoları yeniden okur; yeni bir tarama için başka bir <code>--out</code> klasörü seçin. Taramayı
+anahtarsız yaptıysanız anahtarı tanımlayıp aynı komutu yeniden çalıştırın: Kod araması sonuçlara
+eklenir.</p>
+<p dir="auto"><code>GITHUB_TOKEN</code> tanımlıysa GitHub dakikada on yerine otuz aramaya izin verir; kod aramasında ise
+sınır yine ondur.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Sınırları ve doğruluğu</h2><a id="user-content-sınırları-ve-doğruluğu" class="anchor" aria-label="Permalink: Sınırları ve doğruluğu" href="#sınırları-ve-doğruluğu"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>TrueRepo bir aramada en çok 300 sonuç okur, GitHub araması da her şeyi getirmez. Sonuç
+çıkmaması, benzer depo olmadığını kanıtlamaz.</li>
+<li>TrueRepo adayları beş yoldan bulur: ada göre, açıklama ve README'deki cümlelere göre,
+projeyle ortak commit'lere göre, erişim anahtarı varsa kodda geçen sözcüklere göre ve az
+bilinen bir projede README'deki bağlantılara göre. Bunların hiçbirini taşımayan bir kopya
+gözden kaçar; böyle bir kopyanın adını yazarsanız asıl proje de bulunamaz.</li>
+<li>Daha eski ve daha çok yıldızlı bir proje her zaman asıl proje değildir. Kontrol ettiğiniz
+projenin içindeki bir kitaplık, projeden dosya almış bir koleksiyon ya da aynı şablonla
+başlatılmış başka bir proje de olabilir. Bire bir aynı dosyaların sayısı ve tarihler size daha
+çok şey söyler.</li>
+<li>Kodu çok değiştirilmiş kopyalar çoğu zaman kopya olarak tanınmaz.</li>
+<li>Yalnızca sözle belirtilen kaynak tanınmaz. README'sinde bağlantı ya da <code>sahip/ad</code> olmadan
+"X'in çatalı" yazan bir depo, X'e bağlantı vermemiş sayılır.</li>
+<li>Neredeyse boş bir benzer, ancak kontrol ettiğiniz projenin en az 50 kaynak dosyası varsa ve bu
+sayı benzerdekinin 20 katını aşıyorsa kendi grubunda gösterilir. Öteki durumlarda <code>--json</code>
+çıktısına bakın.</li>
+<li>TrueRepo indirme bağlantılarını açmadığı için oradaki dosyaların güvenli olup olmadığını
+söyleyemez.</li>
+<li>GitHub'ın çatal (fork) olarak işaretlediği depolar sonuçlarda yer almaz; nereden geldiklerini
+GitHub zaten gösterir.</li>
+<li>VS Code gibi bazı projelerin geçmişi, tamamı okunamayacak kadar uzundur. Bunların yalnızca en
+son sürümü ile GitHub'dan alınabilen eski README'leri karşılaştırılır; commit'leri aranmaz.
+Adını yazdığınız proje böyleyse <code>truerepo check</code> bunu sonuçların altına yazar.</li>
+<li>Yavaş bir bağlantıda aynısı her depoda olabilir, çünkü TrueRepo takılan ya da üç dakikada
+bitmeyen bir indirmeyi durdurur. Böyle bir depoyu "Not fully read" diye bildirir ve bir sonraki
+çalıştırmada yeniden okur.</li>
+<li>macOS'te git'in bellek kullanımı sınırlanamadığı için uzun geçmişler yalnızca kısmen okunur.</li>
+</ul>
+<p dir="auto">Ne kadar doğru sonuç veriyor? Sayılar, yöntem ve zayıf yanlar için
+<a href="docs/accuracy.tr.md">151 depo çiftiyle yapılan teste</a> bakın.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Katkı</h2><a id="user-content-katkı" class="anchor" aria-label="Permalink: Katkı" href="#katkı"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">TrueRepo benzer bir depoyu kaçırdı mı ya da yanlış bir sonuç mu verdi? Komutu, depoyu ve ne
+beklediğinizi yazarak bir issue açın. Lütfen yalnızca gördüklerinizi anlatın, kimseyi
+suçlamayın.</p>
+<p dir="auto">Testleri çalıştırmak için:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone https://github.com/ehabesdev/truerepo
+cd truerepo
+pip install -e .
+python -m unittest discover -s tests -t ."><pre>git clone https://github.com/ehabesdev/truerepo
+<span class="pl-c1">cd</span> truerepo
+pip install -e <span class="pl-c1">.</span>
+python -m unittest discover -s tests -t <span class="pl-c1">.</span></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Lisans</h2><a id="user-content-lisans" class="anchor" aria-label="Permalink: Lisans" href="#lisans"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="LICENSE">MIT</a></p>
+</article></div>

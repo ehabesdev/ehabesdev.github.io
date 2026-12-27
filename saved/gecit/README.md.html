@@ -1,0 +1,457 @@
+<div id="file" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Geçit</h1><a id="user-content-geçit" class="anchor" aria-label="Permalink: Geçit" href="#geçit"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Masaüstü erişim ve reklam kontrol merkezi. İki işi yapar:</p>
+<ol dir="auto">
+<li><strong>Erişimi kolaylaştırır</strong> — DNS sorgularını şifreli kanaldan (DoH) çözer, gerekirse
+alan adına sabit IP verir ya da trafiği harici bir proxy'den geçirir.</li>
+<li><strong>Reklamları süzer</strong> — ama yalnızca <strong>senin listeye eklediğin</strong> sitelerde.</li>
+</ol>
+<p dir="auto">Bu ikinci cümle uygulamanın tasarımının tamamını belirliyor. Aşağıda nedeni var.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Tasarımın çekirdeği: seçici müdahale</h2><a id="user-content-tasarımın-çekirdeği-seçici-müdahale" class="anchor" aria-label="Permalink: Tasarımın çekirdeği: seçici müdahale" href="#tasarımın-çekirdeği-seçici-müdahale"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Bir HTTPS bağlantısının içeriğini görebilmek için TLS'i açmak (MITM) gerekir. Çoğu
+araç bunu <strong>her siteye</strong> uygular; bu da her bağlantının sertifika zincirini
+değiştirmek demektir. Bankacılık uygulamaları, devlet siteleri ve sertifika
+sabitleyen (certificate pinning) yazılımlar bundan zarar görür.</p>
+<p dir="auto">Geçit gelen her bağlantıyı üç yoldan birine sokar:</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Yol</th>
+<th>Ne zaman</th>
+<th>Ne yapılır</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tam MITM</strong></td>
+<td>Site senin listende <strong>ve</strong> reklam filtresi açık</td>
+<td>TLS açılır, gövde okunur, stil + betik enjekte edilir</td>
+</tr>
+<tr>
+<td><strong>CONNECT reddi</strong></td>
+<td>Filtrelenen bir sayfa açıkken gelen üçüncü taraf reklam sunucusu</td>
+<td>Tünel hiç açılmaz, 403 döner. TLS'e dokunulmaz</td>
+</tr>
+<tr>
+<td><strong>Ham tünel</strong></td>
+<td>Diğer <strong>her şey</strong></td>
+<td>Baytlar olduğu gibi akar, sertifikaya dokunulmaz</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Yani listende olmayan bir siteye girdiğinde uygulama o trafiği açmaz, okumaz,
+değiştirmez. <code>src/main/proxy/server.js</code> bu üç yolu ayrı ayrı uygular ve
+<code>tools/proxytest.js</code> her birini gerçek bir HTTPS sunucusuyla sınar.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">"Aktif sayfa" takibi neden var</h3><a id="user-content-aktif-sayfa-takibi-neden-var" class="anchor" aria-label="Permalink: &quot;Aktif sayfa&quot; takibi neden var" href="#aktif-sayfa-takibi-neden-var"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><code>CONNECT</code> isteğinde tarayıcı yalnızca hedef adresi söyler — "hangi sayfadayım"
+bilgisi yoktur. Reklam alan adlarını körlemesine engelleseydik, listende olmayan
+sitelerde de engelleme yapmış olurduk.</p>
+<p dir="auto">Bunun yerine: filtrelenen bir sayfanın HTML'i her sunulduğunda o site kısa süreliğine
+(90 sn) "aktif" işaretlenir. Üçüncü taraf reddi yalnızca o pencerede geçerlidir.
+Hiçbir filtreli sayfa açık değilken reklam sunucularına giden bağlantılar serbestçe
+geçer.</p>
+<p dir="auto"><strong>Bilinen sınır:</strong> aynı anda hem filtreli hem filtresiz bir site açıksa, aktif pencere
+boyunca filtresiz sitedeki reklamlar da kesilebilir. Bağlantı seviyesinde filtrelemenin
+yapısal sınırı budur; sayfa bağlamını <code>CONNECT</code> üzerinden öğrenmenin bir yolu yok.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Kurulum</h2><a id="user-content-kurulum" class="anchor" aria-label="Permalink: Kurulum" href="#kurulum"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><strong>Kullanıcıysan:</strong> hazır kurulum dosyasını <a href="https://ehabesdev.github.io/gecit" rel="nofollow">tanıtım sayfasından</a>
+ya da doğrudan <a href="https://github.com/ehabesdev/gecit/releases/latest">Releases</a>
+bölümünden indir. Kurulum kullanıcı hesabına yapılır, yönetici hakkı istemez.</p>
+<p dir="auto"><strong>Geliştiriciysen:</strong> kaynaktan çalıştır.</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm install
+npm start"><pre>npm install
+npm start</pre></div>
+<p dir="auto">Gereken: Node.js 20+ ve Windows 10/11. <code>npm install</code> sırasında Electron ikili dosyası
+(~215 MB) indirilir.</p>
+<p dir="auto">Kurulum dosyası üretmek için:</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm run dist        # dist/ altına kurulumlu .exe
+npm run dist:dir    # kurulumsuz, denemelik"><pre>npm run dist        <span class="pl-c"><span class="pl-c">#</span> dist/ altına kurulumlu .exe</span>
+npm run dist:dir    <span class="pl-c"><span class="pl-c">#</span> kurulumsuz, denemelik</span></pre></div>
+<blockquote>
+<p dir="auto"><strong>Not:</strong> <code>ELECTRON_RUN_AS_NODE</code> ortam değişkeni tanımlıysa Electron kendini düz Node
+gibi çalıştırır ve uygulama açılmaz. Başka bir Electron uygulamasının terminalinden
+çalıştırıyorsan önce <code>Remove-Item Env:ELECTRON_RUN_AS_NODE</code> yaz.</p>
+</blockquote>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">İlk çalıştırma</h2><a id="user-content-i̇lk-çalıştırma" class="anchor" aria-label="Permalink: İlk çalıştırma" href="#i̇lk-çalıştırma"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li><strong>Site ekle.</strong> <em>Siteler → Site ekle</em>. Tam adres yapıştırabilirsin; şema, yol ve
+<code>www.</code> otomatik temizlenir. Hiçbir site kendiliğinden eklenmez.</li>
+<li><strong>Reklam filtresi istiyorsan sertifikayı kur.</strong> <em>Ağ → Kök sertifika → Sertifikayı kur</em>.
+Windows bir onay penceresi gösterir. Sertifika <strong>kullanıcı</strong> deposuna kurulur
+(<code>certutil -user</code>), yönetici hakkı gerekmez, makine geneline yayılmaz.
+Kurduktan sonra tarayıcıyı yeniden başlat.</li>
+<li><strong>Korumayı aç.</strong> Paneldeki büyük düğme ya da <code>Ctrl+Shift+P</code>.</li>
+</ol>
+<p dir="auto">Koruma açıldığında sırayla: yerel DNS sunucusu (<code>127.0.0.1:53</code>) → filtreleme proxy'si
+(<code>127.0.0.1:8080</code>) → adaptör DNS yönlendirmesi (yönetici onayı ister) → sistem proxy
+ayarı (onay gerekmez).</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Engeller nasıl aşılıyor</h2><a id="user-content-engeller-nasıl-aşılıyor" class="anchor" aria-label="Permalink: Engeller nasıl aşılıyor" href="#engeller-nasıl-aşılıyor"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Türkiye'deki engeller tek katmanlı değil. Discord ölçümü (bu makinede, gerçek hat):</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Katman</th>
+<th>Belirti</th>
+<th>Çözüm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DNS</strong></td>
+<td>Sağlayıcı <code>195.175.254.2</code> (engel sayfası) döndürüyor, gerçek adres Cloudflare'de</td>
+<td>Şifreli DNS (DoH)</td>
+</tr>
+<tr>
+<td><strong>SNI / DPI</strong></td>
+<td>TCP açılıyor ama TLS el sıkışması ~130 ms sonra <code>ECONNRESET</code> ile kesiliyor</td>
+<td>TLS ilk paketini bölme</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">İkisi de <strong>dışarıda hiçbir sunucuya ihtiyaç duymadan</strong>, yerel olarak aşılıyor.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">TLS ilk paketini bölme</h3><a id="user-content-tls-ilk-paketini-bölme" class="anchor" aria-label="Permalink: TLS ilk paketini bölme" href="#tls-ilk-paketini-bölme"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">TLS el sıkışmasının ilk paketi (ClientHello) gidilecek sunucunun adını açık
+metin olarak taşır. Ağdaki DPI kutusu bunu okuyup yasaklı bir ad görürse
+bağlantıyı keser. Paket iki TCP parçasına bölününce kutu adı okuyamıyor.</p>
+<p dir="auto">Kesme noktası TLS kayıt başlığının tam sonu — <strong>5 bayt</strong>. Bu sayı tahmin değil,
+ölçüm sonucu (Discord alan adlarında, tur başına 6 deneme):</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="parçalama yok   0/6        ilk 20 bayt          0/6
+ilk 1 bayt      0/6        ilk 64 bayt          0/6
+ilk 2 bayt      0/6        40 baytlık parçalar  0/6
+ilk 5 bayt      6/6        40 bayt + gecikme    0/6"><pre class="notranslate"><code>parçalama yok   0/6        ilk 20 bayt          0/6
+ilk 1 bayt      0/6        ilk 64 bayt          0/6
+ilk 2 bayt      0/6        40 baytlık parçalar  0/6
+ilk 5 bayt      6/6        40 bayt + gecikme    0/6
+</code></pre></div>
+<p dir="auto">Engelsiz sitelerde bedeli yok — <code>www.google.com</code> 190 ms → 188 ms, <code>github.com</code>
+178 ms → 169 ms, başarı her ikisinde 5/5. Bu yüzden varsayılan "her bağlantı".
+<em>Ayarlar → Engel aşma</em>'dan "yalnızca listemdeki siteler" ya da "kapalı" yapılabilir;
+site ayrıntı panelinden tek tek de değiştirilebilir.</p>
+<p dir="auto"><strong>Sınırı:</strong> yalnızca TCP+TLS trafiğini kapsar. IP seviyesinde engellenen adresler
+ve UDP trafiği (oyunlar, sesli görüşme) bu yolla açılmaz — onlar için harici proxy
+gerekir.</p>
+<p dir="auto">Harici proxy kullanılan sitelerde paket bölme uygulanmaz: o durumda bölme,
+proxy'ye giden yerel bacakta kalır ve aktarıcı parçaları birleştirdiği için telde
+hiçbir etkisi olmaz. Engeli aşmak orada proxy'nin işi.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">HTTP/3 (QUIC) kapsam boşluğu</h3><a id="user-content-http3-quic-kapsam-boşluğu" class="anchor" aria-label="Permalink: HTTP/3 (QUIC) kapsam boşluğu" href="#http3-quic-kapsam-boşluğu"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Tarayıcılar <code>HTTPS</code>/<code>SVCB</code> DNS kaydıyla sunucunun HTTP/3 desteklediğini öğrenip
+bağlantıyı <strong>UDP</strong> üzerinden kuruyor. QUIC proxy'den geçmez — ne reklam filtresi
+ne de paket bölme o trafiğe ulaşır. Uygulama bu kaydı yanıtlardan eliyor, böylece
+tarayıcı TCP'ye düşüyor. <em>Ayarlar → Çözümleme → "HTTP/3 anonsunu ele"</em> ile kapatılabilir.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Sessiz etkisizlik uyarıları</h3><a id="user-content-sessiz-etkisizlik-uyarıları" class="anchor" aria-label="Permalink: Sessiz etkisizlik uyarıları" href="#sessiz-etkisizlik-uyarıları"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">En tehlikeli durum hata değil, "çalışıyor görünüyor ama işe yaramıyor". Bir ayarı
+kapattığında koruma kısmen devre dışı kalabiliyor ve hiçbir yerde hata çıkmıyor.
+Panel bunları açıkça söylüyor: filtreleme proxy'si kapalıysa paket bölmenin hiçbir
+yerde çalışmadığını, sistem proxy'si ayarlanmıyorsa trafiğin uygulamaya hiç
+uğramadığını, HTTP/3 elemesi kapalıysa QUIC bağlantılarının kapsam dışı kaldığını.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Adres çözümlemesi proxy'nin kendi işi</h3><a id="user-content-adres-çözümlemesi-proxynin-kendi-işi" class="anchor" aria-label="Permalink: Adres çözümlemesi proxy'nin kendi işi" href="#adres-çözümlemesi-proxynin-kendi-işi"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Proxy, hedefin adresini <strong>kendi DoH çözümleyicisiyle</strong> buluyor; sistem
+çözümleyicisine güvenmiyor. Sebebi somut: sağlayıcı DNS'i engelli bir alan adı
+için engel sayfasının adresini döndürüyor ve o sunucu TLS el sıkışmasını
+başarıyla tamamlıyor — yani hata görünmeden yanlış sunucuya bağlanmış oluyorsun.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Erişim yöntemleri</h2><a id="user-content-erişim-yöntemleri" class="anchor" aria-label="Permalink: Erişim yöntemleri" href="#erişim-yöntemleri"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Her site için ayrı seçilir (<em>Siteler → ok işareti → Erişim yöntemi</em>):</p>
+<ul dir="auto">
+<li><strong>Şifreli DNS (DoH)</strong> — Varsayılan. Alan adı şifreli kanaldan çözülür; sağlayıcının
+DNS yanıtını değiştirmesi engellenir. Erişim engellerinin çoğu bu seviyededir.</li>
+<li><strong>Sabit IP</strong> — Alan adı hiç sorulmaz, doğrudan girdiğin IP'ye gidilir. DNS yanıtı
+sürekli değiştirilen durumlar için.</li>
+<li><strong>Harici proxy</strong> — Sitenin tüm trafiği tanımladığın SOCKS5/HTTP proxy'den geçer.
+IP veya SNI seviyesindeki engeller için tek çözüm. <em>Ağ → Harici proxy'ler</em>'den eklenir;
+eklerken bağlantı sınanır.</li>
+<li><strong>Özel işlem yok</strong> — Site listede kalır ama erişim katmanı devreye girmez.
+Yalnızca reklam filtresi istiyorsan uygun.</li>
+</ul>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Reklam filtresi</h2><a id="user-content-reklam-filtresi" class="anchor" aria-label="Permalink: Reklam filtresi" href="#reklam-filtresi"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Site bazında açılır. Açıkken o sitenin şifreli trafiği açılır ve:</p>
+<ul dir="auto">
+<li><strong>İstek engelleme</strong> — Reklam/izleyici alan adlarına giden istekler kesilir.
+Engellenen isteğe türüne uygun boş yanıt döner (görsel için saydam GIF, betik için
+boş dosya, XHR için 204) — böylece sayfanın düzeni bozulmaz, konsol hata dolmaz.</li>
+<li><strong>Kozmetik filtre</strong> — Kalan boş reklam kutuları CSS ile gizlenir. Stil <code>&lt;/head&gt;</code>
+öncesine girer, yani kutular hiç boyanmadan kaybolur.</li>
+<li><strong>Açılır pencere engeli</strong> — Kullanıcı tıklamasıyla açılanlara dokunulmaz; kendiliğinden
+açılmaya çalışanlar savuşturulur.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Kural kaynakları</h3><a id="user-content-kural-kaynakları" class="anchor" aria-label="Permalink: Kural kaynakları" href="#kural-kaynakları"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Üç katman var, önem sırasıyla:</p>
+<p dir="auto"><strong>1. Abonelik listeleri (asıl kapsama).</strong> EasyList, EasyPrivacy, uBlock temel
+filtreleri, Peter Lowe listesi, EasyList Türkiye, AdGuard açılır pencere listesi.
+Toplam ~98.000 alan adı, ~13.800 genel ve ~23.500 siteye özel kozmetik kural.</p>
+<p dir="auto">Güncelleme 15 dakikada bir yoklanır ve eskiyen listeler tazelenir. İnternet yokken
+açılan bir makine, bağlantı gelince kendiliğinden toparlar; art arda başarısız olan
+listeler giderek daha seyrek zorlanır (15 dk → 30 dk → … en çok 6 saat). Bir liste
+hiç indirilemiyorsa ya da iki günden uzun süredir bayatsa <em>Kurallar</em> ekranında
+uyarı çıkar — sessizce eski kurallarla çalışmak, koruma açık görünürken kapsamı
+gizlice daraltıyordu.</p>
+<p dir="auto">Neden şart: reklam ağları alan adını sürekli değiştiriyor ve her sitenin kullandığı
+ağ farklı. Elle yazılan bir liste buna yetişemiyor.</p>
+<p dir="auto"><strong>2. Hazır paketler.</strong> Uygulamayla gelen küçük ve elle bakılan listeler (reklam
+ağları, izleyiciler, sosyal widget'lar, çerez bildirimleri, video reklamları,
+bildirim spam'i). Her site hangilerini kullanacağını kendi panelinden seçer.</p>
+<p dir="auto"><strong>3. Siteye özel kurallar.</strong> Abonelik listelerinin henüz tanımadığı yeni bir reklam
+ağıyla karşılaşırsan, o sitenin ayrıntı panelindeki "Ek engelleme desenleri" ve
+"Gizlenecek CSS seçicileri" kutularına elle yazarsın. Yazdıkça kaydedilir.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Görülen adresler tablosu</h3><a id="user-content-görülen-adresler-tablosu" class="anchor" aria-label="Permalink: Görülen adresler tablosu" href="#görülen-adresler-tablosu"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">"Hangi alan adı reklam veriyor?" sorusunu yanıtlamak için sayfa kaynağı okumak
+gerekmiyor. Site ayrıntı panelinde, o sitede istenen tüm üçüncü taraf adresler
+listeleniyor: kaç kez istendi, zaten engelleniyor mu, yanında da <strong>Engelle</strong>
+düğmesi. Kural anında geçerli oluyor.</p>
+<p dir="auto">Gerçek bir sayfada nasıl göründüğü:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="[serbest]  cdn.jsdelivr.net              1×      [Engelle]
+[serbest]  fonts.googleapis.com          1×      [Engelle]
+[serbest]  i.hizliresim.com              1×      [Engelle]
+[ENGEL]    www.googletagmanager.com      1×      listede
+[ENGEL]    cskscenery.com                1×      engelli
+[ENGEL]    llvpn.com                     1×      listede"><pre class="notranslate"><code>[serbest]  cdn.jsdelivr.net              1×      [Engelle]
+[serbest]  fonts.googleapis.com          1×      [Engelle]
+[serbest]  i.hizliresim.com              1×      [Engelle]
+[ENGEL]    www.googletagmanager.com      1×      listede
+[ENGEL]    cskscenery.com                1×      engelli
+[ENGEL]    llvpn.com                     1×      listede
+</code></pre></div>
+<p dir="auto"><strong>Görüş alanının sınırı:</strong> tam URL yalnızca TLS'in açıldığı sitelerde görünür.
+Ham tünelde elde yalnızca hedef alan adı vardır — tablo "hangi adres" sorusunu
+her zaman, "hangi dosya" sorusunu yalnızca reklam filtresi açık sitelerde yanıtlar.</p>
+<p dir="auto">Üçüncü taraf bir adres, o sırada filtrelenmiş sayfası açık olan siteye yazılır
+(reklam reddindeki aktif bağlam mekanizmasının aynısı). Aktif sayfa yoksa atıf
+yapılmaz — yanlış siteye yazmaktansa hiç yazmamak doğru.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Kozmetik seçici süzme</h3><a id="user-content-kozmetik-seçici-süzme" class="anchor" aria-label="Permalink: Kozmetik seçici süzme" href="#kozmetik-seçici-süzme"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Listelerdeki ~13.800 genel seçicinin tamamını her sayfaya basmak sayfa başına
+yaklaşık 1 MB fazladan yük ve tarayıcıya 13.800 seçici eşleştirme maliyeti demek.
+Bunun yerine sayfanın HTML'indeki sınıf ve kimlik adları tek geçişte çıkarılıp
+seçiciler süzülüyor — tipik bir sayfada 13.842 aday kuraldan yalnızca ~165 tanesi
+enjekte ediliyor.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Dokunulmaz listesi</h3><a id="user-content-dokunulmaz-listesi" class="anchor" aria-label="Permalink: Dokunulmaz listesi" href="#dokunulmaz-listesi"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><em>Kurallar → Dokunulmaz alan adları</em>. Buradaki adreslere <strong>hiçbir</strong> katman müdahale
+etmez: TLS açılmaz, hiçbir istek engellenmez. Site listende olsa ve filtresi açık olsa
+bile geçerlidir. Bankacılık ve resmî kurum siteleri varsayılan olarak buradadır.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Sistem geneli DNS engellemesi (isteğe bağlı, varsayılan kapalı)</h3><a id="user-content-sistem-geneli-dns-engellemesi-isteğe-bağlı-varsayılan-kapalı" class="anchor" aria-label="Permalink: Sistem geneli DNS engellemesi (isteğe bağlı, varsayılan kapalı)" href="#sistem-geneli-dns-engellemesi-isteğe-bağlı-varsayılan-kapalı"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">DNS sorgusu "hangi sitedeyim" bilgisini taşımaz. <em>Kurallar</em> ekranındaki bu anahtarı
+açarsan reklam alan adları <strong>tüm sistemde</strong> engellenir — listendeki siteler dışında da.
+Kapalıyken engelleme yalnızca senin eklediğin sitelerde, proxy üzerinden çalışır.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Sistemde neye dokunuluyor</h2><a id="user-content-sistemde-neye-dokunuluyor" class="anchor" aria-label="Permalink: Sistemde neye dokunuluyor" href="#sistemde-neye-dokunuluyor"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Ne</th>
+<th>Nerede</th>
+<th>Yönetici?</th>
+<th>Geri alma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adaptör DNS'i (IPv4 + IPv6)</td>
+<td>Ağ bağdaştırıcısı</td>
+<td><strong>Evet</strong></td>
+<td>Özgün ayar diske yedeklenir, kapanışta geri yüklenir</td>
+</tr>
+<tr>
+<td>Sistem proxy'si</td>
+<td><code>HKCU\...\Internet Settings</code></td>
+<td>Hayır</td>
+<td>Özgün ayar (PAC adresi dâhil) yedeklenir, kapanışta geri yüklenir</td>
+</tr>
+<tr>
+<td>Kök sertifika</td>
+<td>Kullanıcı sertifika deposu</td>
+<td>Hayır</td>
+<td><em>Ağ → Kaldır</em></td>
+</tr>
+<tr>
+<td>Yapılandırma</td>
+<td><code>%APPDATA%\gecit\</code></td>
+<td>Hayır</td>
+<td>Klasörü silmek yeter</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">IPv6 de yönlendirilir (<code>::1</code>): bağdaştırıcının IPv6 çözümleyicileri açık
+kalırsa Windows onları tercih edip şifreli çözümlemeyi tümden baypas edebiliyor.</p>
+<p dir="auto">Geri yükleme sırasında bağdaştırıcının DNS'i DHCP'den mi geliyordu yoksa elle mi
+ayarlanmıştı ayrımı korunur — otomatik bir bağlantı sabit adreslere çivilenmez.</p>
+<p dir="auto">Uygulama kapanırken sistem ayarları geri alınır. Beklenmedik bir kapanma olursa, bir
+sonraki açılışta kalıntı tespit edilir ve geri alman için sorulur.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Sorun giderme</h2><a id="user-content-sorun-giderme" class="anchor" aria-label="Permalink: Sorun giderme" href="#sorun-giderme"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><strong>"53 numaralı port kullanımda"</strong> — Başka bir DNS aracı (Pi-hole, AdGuard Home, Acrylic,
+Internet Connection Sharing) çalışıyor. Onu kapat ya da <em>Ayarlar → DNS dinleme portu</em>'nu
+değiştirip DNS'i elle o porta yönlendir.</p>
+<p dir="auto"><strong>Tarayıcı güvenlik uyarısı veriyor</strong> — Kök sertifika kurulmamış ya da tarayıcı
+yeniden başlatılmamış. <em>Ağ → Kök sertifika</em> durumunu kontrol et.</p>
+<p dir="auto"><strong>Firefox'ta çalışmıyor</strong> — Firefox Windows sertifika deposunu kullanmaz. Sertifikayı
+<code>%APPDATA%\gecit\ca\gecit-root-ca.pem</code> yolundan Firefox ayarlarına elle içe aktar
+(<em>Ayarlar → Gizlilik ve Güvenlik → Sertifikalar → Sertifika Yetkilileri</em>).</p>
+<p dir="auto"><strong>DNS değişikliği yapılamıyor</strong> — Yönetici onayı verilmemiş. Uygulamayı yönetici olarak
+çalıştırırsan her seferinde sorulmaz. Ya da <em>Ayarlar</em>'dan otomatik yönlendirmeyi kapatıp
+DNS'i Windows ağ ayarlarından elle <code>127.0.0.1</code> yap.</p>
+<p dir="auto"><strong>Bir site açılmıyor</strong> — <em>Ağ → Teşhis</em>'e alan adını yazıp **"Engeli çözümle"**ye bas.
+Sağlayıcı DNS'i ile şifreli DNS'i karşılaştırır, TCP'yi dener, TLS el sıkışmasını
+hem normal hem parçalı yapar ve sertifikayı doğrular. Sonuçta engelin türünü ve
+ne yapman gerektiğini söyler:</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Karar</th>
+<th>Anlamı</th>
+<th>Ne yapmalı</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Engel yok</strong></td>
+<td>Yol açık, sertifika doğru</td>
+<td>Sorun engelleme değil</td>
+</tr>
+<tr>
+<td><strong>Yalnızca DNS engeli</strong></td>
+<td>Sağlayıcı adresi saptırıyor</td>
+<td>Bir şey yapma, DoH zaten aşıyor</td>
+</tr>
+<tr>
+<td><strong>SNI/DPI engeli</strong></td>
+<td>TCP açılıyor, TLS kesiliyor</td>
+<td>Bir şey yapma, paket bölme aşıyor</td>
+</tr>
+<tr>
+<td><strong>Yanlış sunucuya yönlendiriliyor</strong></td>
+<td>Engel sayfası sertifika sunuyor</td>
+<td>Korumayı aç</td>
+</tr>
+<tr>
+<td><strong>IP seviyesinde engel</strong></td>
+<td>TCP hiç açılmıyor</td>
+<td>Harici proxy tanımla</td>
+</tr>
+<tr>
+<td><strong>Aşılamayan engel</strong></td>
+<td>Parçalı deneme de başarısız</td>
+<td>Harici proxy tanımla</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">"Hızlı bakış" düğmesi ise ağa çıkmadan, yalnızca uygulamanın o alan adına ne
+karar verdiğini gösterir.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Proje yapısı</h2><a id="user-content-proje-yapısı" class="anchor" aria-label="Permalink: Proje yapısı" href="#proje-yapısı"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="src/main/                  ana süreç (Node)
+  core/       store, logger, paths          yapılandırma ve günlük
+  dns/        server, doh, cache            UDP+TCP:53 sunucu, DoH istemci
+  proxy/      server, ca, filter, upstream  seçici MITM, sertifika, içerik filtresi
+  rules/      engine, presets               karar motoru, hazır listeler
+  system/     windows                       adaptör DNS, sistem proxy, UAC
+  controller.js                             katmanların açılış/kapanış sırası
+  ipc.js / preload.js                       arayüz köprüsü
+src/renderer/              arayüz (çerçevesiz, klasik betikler)
+  css/        tokens, base, components, views
+  js/         dom, state, ui, chart, app + views/
+tools/        selftest.js, proxytest.js, make-icon.js, shots.ps1"><pre class="notranslate"><code>src/main/                  ana süreç (Node)
+  core/       store, logger, paths          yapılandırma ve günlük
+  dns/        server, doh, cache            UDP+TCP:53 sunucu, DoH istemci
+  proxy/      server, ca, filter, upstream  seçici MITM, sertifika, içerik filtresi
+  rules/      engine, presets               karar motoru, hazır listeler
+  system/     windows                       adaptör DNS, sistem proxy, UAC
+  controller.js                             katmanların açılış/kapanış sırası
+  ipc.js / preload.js                       arayüz köprüsü
+src/renderer/              arayüz (çerçevesiz, klasik betikler)
+  css/        tokens, base, components, views
+  js/         dom, state, ui, chart, app + views/
+tools/        selftest.js, proxytest.js, make-icon.js, shots.ps1
+</code></pre></div>
+<p dir="auto">Mimari kararların gerekçeleri kaynak dosyaların başındaki yorumlarda.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Testler</h2><a id="user-content-testler" class="anchor" aria-label="Permalink: Testler" href="#testler"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm test                # dördü birden (167 sınama)
+npm run test:core       # depo, kurallar, sertifika, filtre, önbellek, DoH, DNS, sistem katmanı
+npm run test:proxy      # gerçek HTTP/HTTPS sunucularıyla uçtan uca proxy davranışı
+npm run test:loadorder  # motor, açılışta kayıtlı yapılandırmayı görüyor mu
+npm run test:lists      # ABP ayrıştırıcısı + gerçek filtre listeleri indirilip sınanır
+npm run test:dpi        # engelli bir siteye proxy üzerinden gerçek bağlantı
+npm run test:ui         # altı ekranın hepsi çizilebiliyor mu (duman testi)"><pre>npm test                <span class="pl-c"><span class="pl-c">#</span> dördü birden (167 sınama)</span>
+npm run test:core       <span class="pl-c"><span class="pl-c">#</span> depo, kurallar, sertifika, filtre, önbellek, DoH, DNS, sistem katmanı</span>
+npm run test:proxy      <span class="pl-c"><span class="pl-c">#</span> gerçek HTTP/HTTPS sunucularıyla uçtan uca proxy davranışı</span>
+npm run test:loadorder  <span class="pl-c"><span class="pl-c">#</span> motor, açılışta kayıtlı yapılandırmayı görüyor mu</span>
+npm run test:lists      <span class="pl-c"><span class="pl-c">#</span> ABP ayrıştırıcısı + gerçek filtre listeleri indirilip sınanır</span>
+npm run test:dpi        <span class="pl-c"><span class="pl-c">#</span> engelli bir siteye proxy üzerinden gerçek bağlantı</span>
+npm run test:ui         <span class="pl-c"><span class="pl-c">#</span> altı ekranın hepsi çizilebiliyor mu (duman testi)</span></pre></div>
+<p dir="auto"><code>test:ui</code> ayrı bir Electron kabuğunda renderer sayfasını yükler ve köprüyü sahte
+verilerle taklit ederek her ekranı çizdirir. Uygulamanın kendisini başlatmadığı
+için tek-örnek kilidine takılmaz — çalışan bir örnek varken de koşabilir.</p>
+<p dir="auto"><code>test:dpi</code> engelli bir hat gerektirir: parçalama kapalıyken bağlantının gerçekten
+kesildiğini, açıkken <strong>gerçek sunucuya</strong> ulaşıldığını sertifikayı doğrulayarak
+sınar. Sertifika denetimi şart — sağlayıcının engel sayfası da TLS el sıkışmasını
+tamamlıyor, yalnızca "bağlandı" demek yanıltıcı oluyor. Engelsiz bir ağda o adım
+kendiliğinden atlanır.</p>
+<p dir="auto">Testler Electron olmadan çalışır (<code>electron</code> modülü taklit edilir) ve geçici bir veri
+dizini kullanır — gerçek yapılandırmana dokunmazlar. <code>test:core</code> gerçek ağ bağlantısı
+ister (DoH sorgusu) ve gerçek PowerShell çağırır (bağdaştırıcı listesi).</p>
+<p dir="auto"><code>test:proxy</code> şunları kanıtlar: listedeki sitenin içeriği filtreleniyor ve Türkçe
+karakterler bozulmuyor; listede olmayan sitenin gövdesi <strong>bayt bayt aynı</strong> kalıyor ve
+kaynağın kendi sertifikası görünüyor; dokunulmaz listesindeki site listede olmasına
+rağmen açılmıyor; site düzenlendiğinde kurallar anında tazeleniyor.</p>
+<p dir="auto">Aynı sınamalar düz HTTP yolunu da kapsar: o dal ayrı bir kod yolu ve orada
+izin listesi denetimi atlandığında, dokunulmaz işaretlenmiş bir siteye betik
+enjekte edilip CSP başlığı siliniyordu.</p>
+<p dir="auto"><code>test:core</code> ayrıca TCP üzerinde ardışık DNS isteklerini ayrı paketler hâlinde
+göndererek sunucudaki eşzamanlı işleyicileri üst üste bindirir; hiçbir mesajın
+kaybolmadığını ve her yanıtın kendi sorusuyla eşleştiğini doğrular. Yanıtların
+soru sırasından farklı dönmesi normaldir — DNS istemcileri eşleştirmeyi sıraya
+değil mesaj kimliğine göre yapar (RFC 7766).</p>
+<p dir="auto"><code>test:loadorder</code> ayrı bir süreç olarak çalışmak zorunda: modülleri gerçek
+uygulamadaki sırayla (kural motoru önce, yapılandırma sonra) yükleyip motorun
+kayıtlı siteleri ve kullanıcının izin listesini gördüğünü doğrular. Diğer
+sınamalar bunu kaçırıyordu çünkü ters sırada yüklüyorlar.</p>
+<p dir="auto">Ekran görüntüsü almak için:</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="powershell -ExecutionPolicy Bypass -File tools\shots.ps1 -Theme light -Keys &quot;^6&quot; -Name ayarlar"><pre>powershell <span class="pl-k">-</span>ExecutionPolicy Bypass <span class="pl-k">-</span>File tools\shots.ps1 <span class="pl-k">-</span>Theme light <span class="pl-k">-</span>Keys <span class="pl-s"><span class="pl-pds">"</span>^6<span class="pl-pds">"</span></span> <span class="pl-k">-</span>Name ayarlar</pre></div>
+<p dir="auto"><code>-Keys</code> ile <code>Ctrl+1..6</code> göndererek istediğin sekmeye geçebilirsin.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Klavye kısayolları</h2><a id="user-content-klavye-kısayolları" class="anchor" aria-label="Permalink: Klavye kısayolları" href="#klavye-kısayolları"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Kısayol</th>
+<th>İşlev</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+1</code> … <code>Ctrl+6</code></td>
+<td>Bölümler arası geçiş</td>
+</tr>
+<tr>
+<td><code>Ctrl+Shift+P</code></td>
+<td>Korumayı aç/kapat</td>
+</tr>
+<tr>
+<td><code>Esc</code></td>
+<td>Açık pencereyi kapat</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Sorumluluk reddi</h2><a id="user-content-sorumluluk-reddi" class="anchor" aria-label="Permalink: Sorumluluk reddi" href="#sorumluluk-reddi"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Geçit bir araştırma ve kişisel kullanım aracıdır. <strong>Hiçbir garanti verilmez.</strong></p>
+<ul dir="auto">
+<li>Bulunduğun ülkenin yasalarına uymak kullanıcının sorumluluğundadır. Bu araç, erişim
+kısıtlarını aşmak için kullanıldığında doğabilecek hukuki sonuçlardan geliştiriciler
+sorumlu tutulamaz.</li>
+<li>Uygulama kendi ürettiği bir kök sertifikayı sistem güven deposuna kurar ve <strong>yalnızca
+senin izin verdiğin sitelerin</strong> şifreli trafiğini açar. Bu sertifikanın ne anlama
+geldiğini anlamadan kurma; özel anahtarı bu makinede duruyor ve ele geçirilirse
+o trafiği başkası da açabilir.</li>
+<li>Bankacılık, resmî kurum ve Windows güncelleme adresleri varsayılan olarak dokunulmaz
+listesindedir; bu listeyi daraltmadan önce sonucunu düşün.</li>
+<li>Ağ ayarlarına (bağdaştırıcı DNS'i, sistem proxy'si, güvenlik duvarı kuralı) dokunulur.
+Kapanışta hepsi geri alınır ve kalıntı denetimi yapılır, ama beklenmedik bir kapanmada
+ayarların geride kalma ihtimali sıfır değildir. Uygulama açılışta bunu tespit edip
+düzeltmeyi önerir.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Lisans</h2><a id="user-content-lisans" class="anchor" aria-label="Permalink: Lisans" href="#lisans"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="LICENSE">MIT</a>. Açık kaynak, ticari amaç gütmez.</p>
+</article></div>

@@ -1,0 +1,54 @@
+/* The scroll bars of Windows XP. */
+
+/* Firefox does not allow pictures here, so it gets only the colours. */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-color: #c1d3fb #f4f3ee; }
+}
+
+::-webkit-scrollbar { width: 17px; height: 17px; }
+::-webkit-scrollbar-corner { background: #ece9d8; }
+::-webkit-scrollbar-track:vertical { background: url("../img/scroll/v-track.png"); }
+::-webkit-scrollbar-track:horizontal { background: url("../img/scroll/h-track.png"); }
+
+/* The arrows: up, down, left and right below each other; normal, hover, pressed and off side by side. */
+::-webkit-scrollbar-button:single-button { width: 17px; height: 17px; background: url("../img/scroll/buttons.png"); }
+::-webkit-scrollbar-button:single-button:vertical:increment { background-position-y: -17px; }
+::-webkit-scrollbar-button:single-button:horizontal:decrement { background-position-y: -34px; }
+::-webkit-scrollbar-button:single-button:horizontal:increment { background-position-y: -51px; }
+::-webkit-scrollbar-button:single-button:hover { background-position-x: -17px; }
+::-webkit-scrollbar-button:single-button:active { background-position-x: -34px; }
+::-webkit-scrollbar-button:single-button:disabled { background-position-x: -51px; }
+
+::-webkit-scrollbar-thumb:vertical {
+  min-height: 17px;
+  background:
+    url("../img/scroll/v-grip.png") center no-repeat,
+    url("../img/scroll/v-start.png") top no-repeat,
+    url("../img/scroll/v-end.png") bottom no-repeat,
+    url("../img/scroll/v-middle.png");
+}
+
+::-webkit-scrollbar-thumb:vertical:hover {
+  background-image: url("../img/scroll/v-grip-hover.png"), url("../img/scroll/v-start-hover.png"), url("../img/scroll/v-end-hover.png"), url("../img/scroll/v-middle-hover.png");
+}
+
+::-webkit-scrollbar-thumb:vertical:active {
+  background-image: url("../img/scroll/v-grip-press.png"), url("../img/scroll/v-start-press.png"), url("../img/scroll/v-end-press.png"), url("../img/scroll/v-middle-press.png");
+}
+
+::-webkit-scrollbar-thumb:horizontal {
+  min-width: 17px;
+  background:
+    url("../img/scroll/h-grip.png") center no-repeat,
+    url("../img/scroll/h-start.png") left no-repeat,
+    url("../img/scroll/h-end.png") right no-repeat,
+    url("../img/scroll/h-middle.png");
+}
+
+::-webkit-scrollbar-thumb:horizontal:hover {
+  background-image: url("../img/scroll/h-grip-hover.png"), url("../img/scroll/h-start-hover.png"), url("../img/scroll/h-end-hover.png"), url("../img/scroll/h-middle-hover.png");
+}
+
+::-webkit-scrollbar-thumb:horizontal:active {
+  background-image: url("../img/scroll/h-grip-press.png"), url("../img/scroll/h-start-press.png"), url("../img/scroll/h-end-press.png"), url("../img/scroll/h-middle-press.png");
+}

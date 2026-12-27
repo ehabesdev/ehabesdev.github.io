@@ -1,0 +1,167 @@
+<div id="file" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Overglaze</h1><a id="user-content-overglaze" class="anchor" aria-label="Permalink: Overglaze" href="#overglaze"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Tarayıcıda çalışan, tek oturumda biten bir <strong>merge + auto-battler</strong>. Bir run 2-3 dakika sürer.</p>
+<p dir="auto"><strong>▶ <a href="https://ehabesdev.github.io/overglaze/" rel="nofollow">Oyna</a></strong></p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Nasıl oynanır</h2><a id="user-content-nasıl-oynanır" class="anchor" aria-label="Permalink: Nasıl oynanır" href="#nasıl-oynanır"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Sadece iki kontrol var:</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Eylem</th>
+<th>Ne yapar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DEPLOY</strong> butonu</td>
+<td>Isı harcayıp rastgele bir Seviye 1 birim koyar. Maliyet aynı dalga içinde her yerleştirmede artar.</td>
+</tr>
+<tr>
+<td><strong>Sürükle-bırak</strong></td>
+<td>Aynı tip + aynı seviye iki birimi üst üste bırak → bir üst seviye. Farklıysa yer değiştirirler.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Birimler kendi sütunlarında yukarı doğru otomatik ateş eder. Izgaranın altına ulaşan
+her düşman bir can götürür; 3 canın biterse run sona erer. 15 dalga temizlenirse zafer.</p>
+<p dir="auto">Bir birime dokunursan ne yaptığını yazar. Dalga 5 ve 10'dan sonra oyun durur ve
+üç modifierdan birini seçersin.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Gerilim nerede</h3><a id="user-content-gerilim-nerede" class="anchor" aria-label="Permalink: Gerilim nerede" href="#gerilim-nerede"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Bir birim yalnızca <strong>kendi sütununu</strong> savunur. Birleştirmek hasarı yoğunlaştırır ama
+tahtadaki birim sayısını azaltır — yani sütun kapsamanı daraltır. "Ne zaman
+birleştireyim, ne zaman yayılayım" sorusu oyunun ana ekseni.</p>
+<p dir="auto">Sekiz birimden üçü (GLAZE, PIVOT, INGOT) hiç hasar vermez: biri yavaşlatır, biri
+komşularını hızlandırır, biri ısı üretir. Tahtanın ne kadarını desteğe ayıracağın
+ikinci karar.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Kurulum</h2><a id="user-content-kurulum" class="anchor" aria-label="Permalink: Kurulum" href="#kurulum"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Node 20+ gerekir.</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm install
+npm run dev      # http://localhost:5173"><pre>npm install
+npm run dev      <span class="pl-c"><span class="pl-c">#</span> http://localhost:5173</span></pre></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Komut</th>
+<th>Ne yapar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm run dev</code></td>
+<td>Geliştirme sunucusu</td>
+</tr>
+<tr>
+<td><code>npm run dev:host</code></td>
+<td>Aynı ağdaki telefondan erişmek için</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td><code>dist/</code> üretir</td>
+</tr>
+<tr>
+<td><code>npm run test</code></td>
+<td>118 test</td>
+</tr>
+<tr>
+<td><code>npm run sim</code></td>
+<td>Denge simülasyonu (aşağıda)</td>
+</tr>
+<tr>
+<td><code>npm run size</code></td>
+<td>Build boyutu raporu</td>
+</tr>
+<tr>
+<td><code>npm run pack</code></td>
+<td><code>dist-zip/overglaze.zip</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Geliştirme kısayolları (yalnızca <code>dev</code>): <code>H</code> +50 ısı · <code>Boşluk</code> yerleştir ·
+<code>R</code> yeniden başla · <code>M</code> sesi kapat.</p>
+<p dir="auto"><code>npm run dev</code> açıkken <code>/perf.html</code> adresi en kötü senaryoyu (tahta dolu, sahada
+40 düşman) koşturup kare başına CPU maliyetini ölçer.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Denge simülasyonu</h2><a id="user-content-denge-simülasyonu" class="anchor" aria-label="Permalink: Denge simülasyonu" href="#denge-simülasyonu"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Oyun mantığı render'dan tamamen ayrı olduğu için tarayıcı olmadan koşabiliyor.
+<code>npm run sim</code> beş yapay oyuncu stratejisini binlerce seedli run boyunca oynatıp
+dengeyi ölçer:</p>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="  strateji           run   kazanma  ort. dalga  ort. skor  modifiersiz
+  --------------------------------------------------------------------
+  random            1000     %10.5     12.1/15       1099         %6.2
+  greedy-merge      1000     %43.6      9.5/15       1335        %44.5
+  spam-deploy       1000     %64.4     12.5/15       1891        %57.7
+  economy-first     1000     %63.6     12.4/15       1965        %60.7
+  support-heavy     1000     %11.0      8.6/15        864         %9.5
+
+  hedefler
+  random %5-15                    %10.5   GEÇTİ
+  en iyi strateji %55-70          %64.4   GEÇTİ
+  tek tip hasar payı ≤ %30        %28.6   GEÇTİ
+  modifier salınımı ≤ 20 puan       5.7   GEÇTİ"><pre class="notranslate"><code>  strateji           run   kazanma  ort. dalga  ort. skor  modifiersiz
+  --------------------------------------------------------------------
+  random            1000     %10.5     12.1/15       1099         %6.2
+  greedy-merge      1000     %43.6      9.5/15       1335        %44.5
+  spam-deploy       1000     %64.4     12.5/15       1891        %57.7
+  economy-first     1000     %63.6     12.4/15       1965        %60.7
+  support-heavy     1000     %11.0      8.6/15        864         %9.5
+
+  hedefler
+  random %5-15                    %10.5   GEÇTİ
+  en iyi strateji %55-70          %64.4   GEÇTİ
+  tek tip hasar payı ≤ %30        %28.6   GEÇTİ
+  modifier salınımı ≤ 20 puan       5.7   GEÇTİ
+</code></pre></div>
+<p dir="auto"><code>src/config/tuning.ts</code> içindeki sayılar bu ölçümlerle ayarlandı. Bir denge sayısına
+dokunmadan önce ve sonra <code>npm run sim</code> koşturmak gerekir.</p>
+<p dir="auto">Tek bir değeri kalıcı olarak değiştirmeden denemek için:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="npm run sim -- --runs=200 --brief --set=waves.hpGrowth=1.20
+npm run sim -- --csv &gt; rapor.csv"><pre>npm run sim -- --runs=200 --brief --set=waves.hpGrowth=1.20
+npm run sim -- --csv <span class="pl-k">&gt;</span> rapor.csv</pre></div>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Mimari</h2><a id="user-content-mimari" class="anchor" aria-label="Permalink: Mimari" href="#mimari"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="snippet-clipboard-content notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="src/
+  config/     Tüm sayılar: denge, yerleşim, renk, his, birim ve modifier tanımları
+  core/       Sabit timestep saati, seedli RNG, olay veri yolu, tween
+  game/       Oyun mantığı — pixi.js import etmez
+    systems/  Merge, savaş, dalga, ekonomi, modifier
+  sim/        Headless simülasyon: stratejiler, koşturucu, rapor
+  render/     PixiJS görsel katmanı
+  audio/      Web Audio sentezi
+  platform/   localStorage sarmalayıcı, platform arayüzü"><pre class="notranslate"><code>src/
+  config/     Tüm sayılar: denge, yerleşim, renk, his, birim ve modifier tanımları
+  core/       Sabit timestep saati, seedli RNG, olay veri yolu, tween
+  game/       Oyun mantığı — pixi.js import etmez
+    systems/  Merge, savaş, dalga, ekonomi, modifier
+  sim/        Headless simülasyon: stratejiler, koşturucu, rapor
+  render/     PixiJS görsel katmanı
+  audio/      Web Audio sentezi
+  platform/   localStorage sarmalayıcı, platform arayüzü
+</code></pre></div>
+<p dir="auto">Üç kural mimariyi belirliyor:</p>
+<ol dir="auto">
+<li><strong><code>game/</code> katmanı pixi.js bilmez.</strong> Aynı simülasyon hem tarayıcıda hem Node'da
+koşar; denge ölçümü bu sayede mümkün.</li>
+<li><strong>Sabit timestep</strong> (1/60). Render araya interpolasyon yapar. Bu olmadan headless
+simülasyon ile canlı oyun farklı sonuç verir.</li>
+<li><strong>Sayılar koda gömülmez</strong>, hepsi <code>config/</code> altında yaşar.</li>
+</ol>
+<p dir="auto">Rastgelelik tek kapıdan geçer (seedli mulberry32); oyun kodunda <code>Math.random</code>
+kullanılmaz, bu yüzden her run tekrar üretilebilir.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Teknoloji</h2><a id="user-content-teknoloji" class="anchor" aria-label="Permalink: Teknoloji" href="#teknoloji"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">TypeScript (strict) · <a href="https://pixijs.com" rel="nofollow">PixiJS</a> v8 (WebGL) · Vite · Vitest</p>
+<p dir="auto">Çalışma anında hiçbir dış ağ çağrısı yok: fontlar bundle içinde, sesler Web Audio
+ile sentezleniyor (tek ses dosyası yok), skor <code>localStorage</code>'da. Build tek bir
+kendi kendine yeten klasör; toplam ~585 KB (gzip ~200 KB).</p>
+<p dir="auto">Sanat varlığı yok — her şey kodla çizilen vektörel şekiller.</p>
+<hr>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Lisans</h2><a id="user-content-lisans" class="anchor" aria-label="Permalink: Lisans" href="#lisans"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Kod <a href="LICENSE">MIT</a> ile lisanslı.</p>
+<p dir="auto">Fontlar SIL Open Font License 1.1 ile geliyor; lisans metinleri
+<code>src/assets/fonts/</code> klasöründe:</p>
+<ul dir="auto">
+<li><a href="https://fonts.google.com/specimen/Archivo" rel="nofollow">Archivo</a> — Omnibus-Type</li>
+<li><a href="https://fonts.google.com/specimen/Bricolage+Grotesque" rel="nofollow">Bricolage Grotesque</a> — Mathieu Triay</li>
+</ul>
+</article></div>

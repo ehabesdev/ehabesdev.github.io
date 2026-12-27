@@ -1,0 +1,189 @@
+<div id="file" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div class="markdown-heading" dir="auto"><h1 align="center" class="heading-element" dir="auto">TrueRepo</h1><a id="user-content-truerepo" class="anchor" aria-label="Permalink: TrueRepo" href="#truerepo"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p align="center" dir="auto">
+  <b>Is this GitHub project the original?</b><br>
+  TrueRepo finds repositories that look like it and shows you the evidence.
+</p>
+<p align="center" dir="auto">
+  <a href="https://github.com/ehabesdev/truerepo/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/ehabesdev/truerepo/actions/workflows/tests.yml/badge.svg" style="max-width: 100%;"></a>
+  <a href="pyproject.toml"><img alt="Python 3.10 or newer" src="https://camo.githubusercontent.com/39b9400279475651ea14ab4b7aa58d6cea989f98dacd1da89900516519911773/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f707974686f6e2d332e31302532422d333737366162" data-canonical-src="https://img.shields.io/badge/python-3.10%2B-3776ab" style="max-width: 100%;"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://camo.githubusercontent.com/d14b8207a2487c1efe50e78fa93d55a580bd473d915fde233f2f4096c4f4ba52/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e63652d4d49542d326561343466" data-canonical-src="https://img.shields.io/badge/licence-MIT-2ea44f" style="max-width: 100%;"></a>
+</p>
+<p align="center" dir="auto"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="docs/check.gif"><img src="docs/check.gif" width="820" alt="A terminal runs truerepo check for a project. TrueRepo finds a repository with the same name that has 3 source files instead of 480, no files or history in common with the project, and its own download." data-animated-image="" style="max-width: 100%;"></a>
+  <br>
+  <sub>Real output for made-up repositories. The wait is shortened.</sub>
+</p>
+<p dir="auto">Popular projects attract repositories with the same name. Most are ordinary copies or
+namesakes. A few contain almost no code, yet offer their own download. Lookalikes of known
+software have also been used to
+<a href="https://arcticwolf.com/resources/blog/fake-github-repositories-deliver-boryptgrab-lineage-infostealer/" rel="nofollow">spread malware</a>.
+TrueRepo puts the facts side by side, so you can tell them apart before you run anything.</p>
+<p dir="auto">In late December 2026 TrueRepo <a href="docs/accuracy.md">checked</a> the 100 most-starred projects created
+since 26 November:</p>
+<ul dir="auto">
+<li>82 had been copied by at least one other repository, in whole or in part. Forks are not counted.</li>
+<li>For 20, such a copy offered its own download, but did not name the original as its source in the
+README or the description.</li>
+<li>5 had an almost empty lookalike with the same name and its own download.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Quick start</h2><a id="user-content-quick-start" class="anchor" aria-label="Permalink: Quick start" href="#quick-start"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">You need Python 3.10 or newer and git 2.34 or newer. There are no other dependencies.</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="pip install git+https://github.com/ehabesdev/truerepo
+truerepo check owner/name"><pre>pip install git+https://github.com/ehabesdev/truerepo
+truerepo check owner/name</pre></div>
+<p dir="auto">Name the project you are unsure about. The output starts with the facts about it. If similar
+projects are older and have more stars, up to three of their names come before the results: one
+of them may be the original.</p>
+<p dir="auto">A check takes a few minutes, for very large or much-copied projects up to ten. Add <code>--json</code> to
+get all facts as JSON.</p>
+<p dir="auto">If your shell does not find <code>truerepo</code>, run <code>python -m truerepo</code>. If pip answers
+<code>externally-managed-environment</code>, as on Debian, Ubuntu or with Homebrew, use
+<a href="https://pipx.pypa.io/stable/" rel="nofollow">pipx</a> instead:
+<code>pipx install git+https://github.com/ehabesdev/truerepo</code>.</p>
+<p dir="auto">TrueRepo is not on PyPI. If you find a package with this name there, it is not ours.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">Search the code as well</h3><a id="user-content-search-the-code-as-well" class="anchor" aria-label="Permalink: Search the code as well" href="#search-the-code-as-well"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Some copies have a new name, a new README and a new history. TrueRepo can find some of them by
+words in their code, but GitHub only lets you search code if you are signed in. So <a href="https://github.com/settings/personal-access-tokens/new">create a
+token</a>, which needs no permissions, and
+set it in the same terminal before you start TrueRepo. On Linux and macOS:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="export GITHUB_TOKEN=github_pat_..."><pre><span class="pl-k">export</span> GITHUB_TOKEN=github_pat_...</pre></div>
+<p dir="auto">In PowerShell:</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="$env:GITHUB_TOKEN = &quot;github_pat_...&quot;"><pre><span class="pl-smi">$<span class="pl-c1">env:</span>GITHUB_TOKEN</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>github_pat_...<span class="pl-pds">"</span></span></pre></div>
+<p dir="auto">TrueRepo sends the token to GitHub's API and nowhere else. Without a token it leaves this search
+out and says so.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What it compares</h2><a id="user-content-what-it-compares" class="anchor" aria-label="Permalink: What it compares" href="#what-it-compares"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>Files:</strong> identical contents, also in older versions, and matching file names</li>
+<li><strong>History:</strong> shared commits, the oldest commit, and old tags with a different history</li>
+<li><strong>README:</strong> shared text, new download and contact links, and links to the checked project</li>
+<li><strong>Licence files:</strong> whether they name the checked project or its copyright holder</li>
+<li><strong>Creation date:</strong> set by GitHub, but only a clue, because projects move and old
+repositories get reused</li>
+</ul>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="docs/copy.gif"><img src="docs/copy.gif" width="820" alt="A terminal runs truerepo check for a project that offers its own download. TrueRepo names another project that is older and has more stars. 470 files are identical, and by commit date the other project had them first." data-animated-image="" style="max-width: 100%;"></a>
+  <br>
+  <sub>Another made-up example: here the checked project is the copy.</sub>
+</p>
+<p dir="auto">TrueRepo never runs code from a repository, never opens a download and contacts only GitHub.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What you get</h2><a id="user-content-what-you-get" class="anchor" aria-label="Permalink: What you get" href="#what-you-get"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Every similar repository goes into one group, the most important group first. The output uses
+longer titles and calls the project you named "the checked project".</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Few source files, own download</td>
+<td>Same name and its own download, but five source files or fewer</td>
+</tr>
+<tr>
+<td>Copy with a new download</td>
+<td>Adds a download link, but no link to the checked project</td>
+</tr>
+<tr>
+<td>Credited copy with a new download</td>
+<td>Adds a download link and names the checked project</td>
+</tr>
+<tr>
+<td>Order unclear</td>
+<td>Shares content, but is older or has more stars: the checked project may be the copy</td>
+</tr>
+<tr>
+<td>Copy</td>
+<td>Shares files, history or README text; no download link of its own was recognised</td>
+</tr>
+<tr>
+<td>Could not be judged</td>
+<td>The facts are mixed or could not be read, and the output says why</td>
+</tr>
+<tr>
+<td>Few or no files in common</td>
+<td>Similar name or topic, but it can still be a heavily edited copy</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Some results may come from an older project, and not from the one you checked. TrueRepo marks
+them and lists them last in their group. There are two cases:</p>
+<ul dir="auto">
+<li>Every shared commit is also in another result, which is older than the checked project and has
+more stars. Of several such results, the one with the most shared commits is used.</li>
+<li>No commit is shared, but every identical file is also in another result, which is older than
+the checked project and, by commit dates, had most of these files before it.</li>
+</ul>
+<p dir="auto">A result in "Order unclear" may be the original itself. So it is only marked if that other
+result has more stars than it has.</p>
+<p dir="auto">A result is not an accusation. Copying is often allowed, and forks, ports and namesakes are
+normal. Look at the evidence before you judge. If a repository looks harmful, do not run
+its download, and
+<a href="https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam">report it to GitHub</a>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Check many projects at once</h2><a id="user-content-check-many-projects-at-once" class="anchor" aria-label="Permalink: Check many projects at once" href="#check-many-projects-at-once"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="truerepo scan --since 2026-11-26 --limit 100 --out data"><pre>truerepo scan --since 2026-11-26 --limit 100 --out data</pre></div>
+<p dir="auto">This checks the 100 most-starred projects created since that day and writes <code>report.md</code> and
+<code>report.json</code>. It also shows when lookalikes of different projects share a contact link,
+README text or commit titles. That is how the scan of 26 December connected its five almost
+empty lookalikes: each one resembles a different project, but all five have the same 11 commit
+titles, in which only the project name changes. Four of them also share README text and link to
+the same Telegram contact.</p>
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer" href="docs/scan.gif"><img src="docs/scan.gif" width="820" alt="TrueRepo scans four projects and writes a report. A table in it counts the repositories in each group. Below, the report shows that three almost empty lookalikes of three different projects offer their own download and link to the same contact." data-animated-image="" style="max-width: 100%;"></a>
+  <br>
+  <sub>A made-up scan of four projects. The wait is shortened.</sub>
+</p>
+<p dir="auto">Checking 100 projects takes three to four hours. You can stop at any time: the same command
+continues where it left off. After a finished scan it only reads again what the report lists as
+"Not fully read", so choose another <code>--out</code> folder for a new scan. If the scan ran without a
+token, set one and run the same command again: it adds the search by code.</p>
+<p dir="auto">With a <code>GITHUB_TOKEN</code>, GitHub allows thirty searches a minute instead of ten, but still only ten
+code searches.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Limits and accuracy</h2><a id="user-content-limits-and-accuracy" class="anchor" aria-label="Permalink: Limits and accuracy" href="#limits-and-accuracy"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li>TrueRepo reads at most 300 results per search, and GitHub's search does not return
+everything. "Nothing found" is not proof.</li>
+<li>TrueRepo finds candidates by name, by sentences of the description and README, by commits they
+share with the project, by words in the code if a token is set and, for a little-known
+project, by the links in its README. A copy that kept none of these is missed, and so is its
+original if you name such a copy.</li>
+<li>An older project with more stars is not always the original. It can also be a library that the
+checked project contains, a collection that took files from it, or a project that was started
+from the same template. The number of identical files and the dates tell you more.</li>
+<li>Code that was edited a lot is often not recognised as a copy.</li>
+<li>Credit in words alone is not recognised. A README that says "a fork of X" without a link or
+<code>owner/name</code> counts as having no link to X.</li>
+<li>An almost empty lookalike only gets its own group if the project you check has at least 50
+source files and more than 20 times as many as the lookalike. Otherwise, look at the output of
+<code>--json</code>.</li>
+<li>TrueRepo cannot say whether a download is safe, because it never opens one.</li>
+<li>Repositories that GitHub marks as forks are left out of the results, because GitHub already
+shows where they come from.</li>
+<li>Some projects, such as VS Code, have too much history to read all of it. Only their newest
+version and, if GitHub lists them, their older READMEs are compared, and their commits are not
+searched for. If this happens to the project you name, <code>truerepo check</code> says so below the
+results.</li>
+<li>On a slow connection the same can happen to any repository, because TrueRepo stops a download
+that stalls or takes more than three minutes. It reports such a repository as "Not fully read"
+and reads it again the next time.</li>
+<li>On macOS, long histories are only read in part, because git's memory cannot be limited
+there.</li>
+</ul>
+<p dir="auto">How often is it right? <a href="docs/accuracy.md">A test on 151 pairs</a> shows the numbers, the method
+and the weak points.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Contributing</h2><a id="user-content-contributing" class="anchor" aria-label="Permalink: Contributing" href="#contributing"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Did TrueRepo miss a lookalike or get something wrong? Open an issue with the command, the
+repository and what you expected. Please stick to the facts and do not accuse anyone.</p>
+<p dir="auto">To run the tests:</p>
+<div class="highlight highlight-source-shell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone https://github.com/ehabesdev/truerepo
+cd truerepo
+pip install -e .
+python -m unittest discover -s tests -t ."><pre>git clone https://github.com/ehabesdev/truerepo
+<span class="pl-c1">cd</span> truerepo
+pip install -e <span class="pl-c1">.</span>
+python -m unittest discover -s tests -t <span class="pl-c1">.</span></pre></div>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2><a id="user-content-licence" class="anchor" aria-label="Permalink: Licence" href="#licence"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="LICENSE">MIT</a></p>
+</article></div>
