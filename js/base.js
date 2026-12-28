@@ -47,19 +47,34 @@ const sound = {
   },
 
   adjust(volume, muted) {
+    Object.assign(this, { volume, muted });
     for (const audio of Object.values(this.all)) Object.assign(audio, { volume, muted });
+    if (this.gain) this.gain.gain.value = muted ? 0 : volume;
+  },
+
+  /** Where the sounds go that a game makes itself. */
+  get output() {
+    if (!this.gain) {
+      this.gain = new AudioContext().createGain();
+      this.gain.connect(this.gain.context.destination);
+      this.adjust(this.volume, this.muted);
+    }
+    this.gain.context.resume();
+    return this.gain;
   },
 };
 sound.adjust(0.5, false);
+for (const type of ["keydown", "pointerup"]) addEventListener(type, () => sound.gain?.context.resume(), true); // Safari allows it only here
 
 // Windows underlines the letters that choose a command only if the keyboard is used.
 addEventListener("keydown", () => document.body.classList.add("keys"), true);
 addEventListener("pointerdown", () => document.body.classList.remove("keys"), true);
 
-// As in Windows, a click on a menu, a bar, a message or a window that waits leaves the focus where it is.
+// As in Windows, a click on a menu, a bar, a border, a message or a window that waits leaves the focus where it is.
 addEventListener("mousedown", (event) => {
   const waits = event.target.closest(".window")?.win.waiting;
-  if (waits || event.target.closest(".menu, .menubar, .toolbar, .titlebar, .message, .ask, #taskbar")) event.preventDefault();
+  const border = event.target.matches(".window, .edge");
+  if (waits || border || event.target.closest(".menu, .menubar, .toolbar, .titlebar, .message, .ask, #taskbar, #off")) event.preventDefault();
 });
 
 // ---------------------------------------------------------------- tooltips

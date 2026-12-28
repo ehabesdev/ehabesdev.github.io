@@ -238,12 +238,12 @@ iframe { display: block; border: 0; }
 .window.active { border-image-source: url("../img/luna/frame.png"); }
 .window.minimized { visibility: hidden; }
 
-.window.dialog {
+.window.fixed {
   border-width: 29px 3px 3px;
   border-image: url("../img/luna/dialog-inactive.png") 29 35 3 28 / 29px 35px 3px 28px;
 }
 
-.window.dialog.active { border-image-source: url("../img/luna/dialog.png"); }
+.window.fixed.active { border-image-source: url("../img/luna/dialog.png"); }
 
 .window.maximized {
   inset: 0 !important;
@@ -269,7 +269,8 @@ iframe { display: block; border: 0; }
 }
 
 .active > .titlebar { color: #fff; text-shadow: 1px 1px #0f1089; }
-.dialog > .titlebar { top: -29px; right: -3px; left: -3px; height: 29px; padding: 5px 5px 0 7px; }
+.fixed > .titlebar { top: -29px; right: -3px; left: -3px; height: 29px; padding: 5px 5px 0; }
+.dialog > .titlebar { padding-left: 7px; }
 .maximized > .titlebar { top: -26px; right: 0; left: 0; height: 26px; padding: 2px 2px 0; }
 .titlebar img { flex: none; width: 16px; height: 16px; margin: 2px 2px 0 0; }
 .titlebar span { flex: 1; overflow: hidden; height: 20px; padding-top: 3px; text-overflow: ellipsis; white-space: pre; }
@@ -282,6 +283,7 @@ iframe { display: block; border: 0; }
 .titlebar .Maximize { background-position-y: -21px; }
 .maximized > .titlebar .Maximize { background-position-y: -42px; }
 .titlebar .Close { background-position-y: -63px; }
+.titlebar button:disabled { background-position-x: -63px !important; opacity: 0.6; }
 
 .maximized .edge { display: none; }
 .edge { position: absolute; z-index: 1; }
@@ -333,6 +335,36 @@ iframe { display: block; border: 0; }
 
 .message p { align-self: center; margin: 0; white-space: pre-line; }
 .message footer { grid-area: buttons; display: flex; gap: 6px; justify-content: center; }
+
+/* what can be set in a dialog */
+.form { padding: 11px; }
+.form main { display: flex; flex-wrap: wrap; gap: 9px 12px; }
+.form footer { display: flex; gap: 6px; justify-content: center; margin-top: 13px; }
+.form fieldset { display: flex; flex-direction: column; gap: 7px; min-width: 116px; margin: 0; padding: 5px 10px 9px; border: 1px solid #d0d0bf; border-radius: 4px; }
+.form legend { padding: 0 3px; color: #0046d5; }
+.form label { display: flex; gap: 5px; align-items: center; }
+.form p { margin: 0; }
+.form input { margin: 0; font: inherit; }
+.form :is([type="text"], [type="number"]) { width: 60px; height: 20px; padding: 1px 3px; border: 1px solid #7f9db9; outline: 0; background: #fff; appearance: textfield; }
+.form :is([type="radio"], [type="checkbox"]) { flex: none; width: 13px; height: 13px; appearance: none; }
+.keys .form input:focus-visible { outline: 1px dotted #000; outline-offset: 1px; }
+
+.form [type="radio"] {
+  --round: linear-gradient(135deg, #dcdcd7, #fff);
+  border: 1px solid #1c5180;
+  border-radius: 50%;
+  background: var(--round);
+}
+
+.form [type="radio"]:hover { box-shadow: inset 1px 1px 1px #fdd889, inset -1px -1px 1px #f8b330; }
+.form [type="radio"]:hover:active { --round: linear-gradient(135deg, #b0b0a7, #e3e1d2); }
+.form [type="radio"]:checked { background: radial-gradient(circle at 5.5px 5.5px, #55d551, #21a121 2.4px, transparent 3px), var(--round); }
+
+/* off and on side by side; normal, hover and pressed below each other */
+:is(#mute, .form [type="checkbox"]) { background: url("../img/luna/check.png"); }
+:is(#mute, .form [type="checkbox"]):checked { background-position-x: -13px; }
+:is(#mute, .form [type="checkbox"]):hover { background-position-y: -13px; }
+:is(#mute, .form [type="checkbox"]):hover:active { background-position-y: -26px; }
 
 .tip {
   position: absolute;
@@ -693,10 +725,7 @@ iframe { display: block; border: 0; }
 #level::-webkit-slider-thumb:active { background-position-y: -22px; }
 #level::-moz-range-track { width: 4px; border: 1px solid; border-color: #9d9c99 #fff #fff #9d9c99; background: #f1f0ea; }
 #level::-moz-range-thumb { width: 21px; height: 11px; border: 0; border-radius: 0; background: url("../img/luna/slider.png"); }
-#mute { width: 13px; height: 13px; background: url("../img/luna/check.png"); }
-#mute:checked { background-position-x: -13px; }
-#mute:hover { background-position-y: -13px; }
-#mute:hover:active { background-position-y: -26px; }
+#mute { width: 13px; height: 13px; }
 
 /* ---------------------------------------------------------------- the Start menu */
 
@@ -732,8 +761,10 @@ iframe { display: block; border: 0; }
 }
 
 .columns ul { margin: 0; padding: 3px 0 0; list-style: none; }
+#startmenu li > :is(:hover, :focus-visible) { outline: none; background: var(--highlight); }
+#startmenu li > :is(:hover, :focus-visible) > :is(b, span) { color: #fff; }
 
-.columns a {
+#links a {
   display: grid;
   grid-template-columns: 32px 1fr;
   column-gap: 3px;
@@ -741,19 +772,21 @@ iframe { display: block; border: 0; }
   height: 40px;
   margin: 0 2px 0 6px;
   padding: 0 1px 0 4px;
-  outline: none;
   color: #373738;
   line-height: 13px;
   text-decoration: none;
   cursor: default;
 }
 
-.columns a img { grid-row: 1 / 3; width: 32px; height: 32px; }
-.columns a b { align-self: end; }
-.columns a span { overflow: hidden; color: #808080; text-overflow: ellipsis; white-space: nowrap; }
-.columns a:is(:hover, :focus-visible) { background: var(--highlight); }
-.columns a:is(:hover, :focus-visible) :is(b, span) { color: #fff; }
-.columns li:last-child { padding-bottom: 6px; background: url("../img/luna/menu-rule-left.png") no-repeat 2px 100%; }
+#links img { grid-row: 1 / 3; width: 32px; height: 32px; }
+#links b { align-self: end; }
+#links span { overflow: hidden; color: #808080; text-overflow: ellipsis; white-space: nowrap; }
+#links li:last-child { padding-bottom: 6px; background: url("../img/luna/menu-rule-left.png") no-repeat 2px 100%; }
+
+#games { padding-top: 2px; }
+#games button { display: flex; gap: 3px; align-items: center; width: 180px; height: 32px; margin-left: 5px; padding-left: 4px; }
+#games img { width: 24px; height: 24px; }
+#games b { color: #0a246a; }
 
 #startmenu footer {
   display: flex;

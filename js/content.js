@@ -28,6 +28,16 @@ const DESKTOP = [
   },
 ];
 
+// The games in the Start menu. Each one has a folder in games/ with the name of its icon.
+const GAMES = [
+  { name: "3D Pinball", icon: "pinball" },
+  { name: "Minesweeper", icon: "minesweeper" },
+  { name: "Solitaire", icon: "solitaire" },
+  { name: "Super Jumper", icon: "jumper" },
+  { name: "Blocks", icon: "blocks" },
+  { name: "Doom", icon: "doom" },
+];
+
 // The links in the Start menu. Their pictures are in img/icons.
 const LINKS = [
   { name: "GitHub", about: "ehabesdev", address: "https://github.com/ehabesdev", icon: "github" },

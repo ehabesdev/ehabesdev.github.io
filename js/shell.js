@@ -103,9 +103,11 @@ $("#tasks").addEventListener("contextmenu", ({ target, currentTarget, clientX, c
 // ---------------------------------------------------------------- the Start menu
 
 function toggleStart(open = $("#startmenu").hidden) {
+  const closes = !open && !$("#startmenu").hidden;
   $("#startmenu").hidden = !open;
   $("#start").classList.toggle("open", open);
   $("#start").ariaExpanded = open;
+  if (closes) active?.focus();
 }
 
 $("#start").addEventListener("pointerdown", (event) => {
@@ -132,7 +134,7 @@ $("#turnoff").addEventListener("click", () => {
 });
 
 // The links are where Windows has the browser and the mail program. They leave this computer, so they get a new tab.
-$(".columns ul").append(
+$("#links").append(
   ...LINKS.map(({ name, about, address, icon }) =>
     el(
       "li",
@@ -146,6 +148,16 @@ $(".columns ul").append(
       ),
     ),
   ),
+);
+
+$("#games").append(
+  ...GAMES.map((game) => {
+    const start = () => {
+      toggleStart(false);
+      startGame(game);
+    };
+    return el("li", {}, el("button", { onclick: start }, el("img", { src: picture(game, 24), alt: "", draggable: false }), el("b", {}, game.name)));
+  }),
 );
 
 for (const picture of document.querySelectorAll(".account img")) picture.src = ACCOUNT.picture;
@@ -162,7 +174,9 @@ function tick() {
 tick();
 
 function closeVolume() {
+  if ($("#volume").hidden) return;
   $("#volume").hidden = true;
+  active?.focus();
 }
 
 function setVolume() {
@@ -171,7 +185,7 @@ function setVolume() {
   $("#speaker img").src = `img/icons/${muted ? "muted" : "volume"}-16.png`;
 }
 
-$("#speaker").addEventListener("click", () => ($("#volume").hidden = !$("#volume").hidden));
+$("#speaker").addEventListener("click", () => ($("#volume").hidden ? ($("#volume").hidden = false) : closeVolume()));
 addEventListener("pointerdown", ({ target }) => target.closest("#volume, #speaker") || closeVolume(), true);
 addEventListener("blur", closeVolume);
 $("#level").addEventListener("input", setVolume);

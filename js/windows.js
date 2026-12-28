@@ -11,11 +11,12 @@ class Win {
   /**
    * Open a window that shows an element.
    *
-   * dialog: keeps the size of its content, has only a close button and none on the taskbar.
+   * fixed: keeps the size of its content.
+   * dialog: is fixed too, has only a close button and none on the taskbar.
    * owner: the window that has to wait until this one is closed.
    */
-  constructor({ title = "", icon, content, width, height, minWidth = 250, minHeight = 160, dialog = false, owner = null, onclose = () => {} }) {
-    Object.assign(this, { minWidth, minHeight, dialog, owner, onclose, content, minimized: false, maximized: false });
+  constructor({ title = "", icon, content, width, height, minWidth = 250, minHeight = 160, dialog = false, fixed = dialog, owner = null, onclose = () => {} }) {
+    Object.assign(this, { minWidth, minHeight, dialog, fixed, owner, onclose, content, minimized: false, maximized: false });
     const button = (name, action) => el("button", { className: name, ariaLabel: name, "data-tip": name, tabIndex: -1, onclick: action });
     this.button = el(
       "button",
@@ -40,12 +41,14 @@ class Win {
       { className: "window", tabIndex: -1, role: "dialog" },
       this.bar,
       content,
-      ...(dialog ? [] : EDGES.map((edge) => el("i", { className: `edge ${edge}`, onpointerdown: (event) => this.resize(event, edge) }))),
+      ...(fixed ? [] : EDGES.map((edge) => el("i", { className: `edge ${edge}`, onpointerdown: (event) => this.resize(event, edge) }))),
     );
     this.box.win = this;
     // Before all else, because a page in a frame takes the focus, and that closes the menus.
     this.box.addEventListener("pointerdown", () => (this.waiting ? this.waiting.blink() : this.activate()), true);
     this.box.classList.toggle("dialog", dialog);
+    this.box.classList.toggle("fixed", fixed);
+    if (fixed && !dialog) $(".Maximize", this.bar).disabled = true;
     for (const part of [this.bar, this.button]) part.addEventListener("contextmenu", ({ clientX, clientY }) => this.menu(clientX, clientY));
     this.name(title, icon);
 
@@ -58,10 +61,10 @@ class Win {
       });
       owner?.wait(this);
     } else {
-      width = Math.min(width, desktop.clientWidth - 40);
-      height = Math.min(height, desktop.clientHeight - 40);
+      width = fixed ? this.box.offsetWidth : Math.min(width, desktop.clientWidth - 40);
+      height = fixed ? this.box.offsetHeight : Math.min(height, desktop.clientHeight - 40);
       const step = 26 * (opened++ % 8); // each window a little below the last one
-      const free = { x: desktop.clientWidth - width, y: desktop.clientHeight - height };
+      const free = { x: Math.max(0, desktop.clientWidth - width), y: Math.max(0, desktop.clientHeight - height) };
       this.put({ x: Math.min(free.x, Math.round(free.x / 3) + step), y: Math.min(free.y, Math.round(free.y / 4) + step), width, height });
       windows.push(this);
       $("#tasks").append(this.button);
@@ -85,15 +88,17 @@ class Win {
     const { x, y, width, height } = this.place;
     this.box.style.left = `${x}px`;
     this.box.style.top = `${y}px`;
-    if (width) this.box.style.width = `${width}px`;
-    if (height) this.box.style.height = `${height}px`;
+    if (this.fixed) return;
+    this.box.style.width = `${width}px`;
+    this.box.style.height = `${height}px`;
   }
 
   /** Keep all of the window on the screen, after that has got another size. */
   fit() {
     const { clientWidth, clientHeight } = $("#desktop");
-    const { x, y, width = this.box.offsetWidth, height = this.box.offsetHeight } = this.place;
-    if (!this.dialog) this.put({ width: Math.min(width, clientWidth), height: Math.min(height, clientHeight) });
+    const { x, y } = this.place;
+    const { width, height } = this.fixed ? { width: this.box.offsetWidth, height: this.box.offsetHeight } : this.place;
+    this.put({ width: Math.min(width, clientWidth), height: Math.min(height, clientHeight) });
     this.put({ x: between(0, x, clientWidth - width), y: between(0, y, clientHeight - height) });
   }
 
@@ -146,8 +151,10 @@ class Win {
     } else this.focus();
   }
 
+  /** Give the keys to the first part, if no part of the window has them. */
   focus() {
-    if (!this.box.contains(document.activeElement)) (this.first ?? this.box).focus({ preventScroll: true });
+    const { activeElement } = document;
+    if (activeElement === this.box || !this.box.contains(activeElement)) (this.first ?? this.box).focus({ preventScroll: true });
   }
 
   /** Wait until a dialog is closed. */
@@ -176,7 +183,7 @@ class Win {
 
   /** Maximize the window, or give it back its size. */
   toggle() {
-    if (this.dialog) return;
+    if (this.fixed) return;
     const from = this.area;
     this.maximized = !this.maximized;
     $(".Maximize", this.bar).ariaLabel = $(".Maximize", this.bar).dataset.tip = this.maximized ? "Restore Down" : "Maximize";
@@ -202,7 +209,8 @@ class Win {
 
   /** Where the window is, or will be as soon as its title bar has arrived. */
   get area() {
-    const { x, y, width } = this.place;
+    const { x, y } = this.place;
+    const width = this.fixed ? this.box.offsetWidth : this.place.width;
     return this.maximized ? { left: 0, top: 0, width: $("#desktop").clientWidth } : { left: x, top: y, width };
   }
 
@@ -228,7 +236,7 @@ class Win {
             { label: "&Move", disabled: true },
             { label: "&Size", disabled: true },
             { label: "Mi&nimize", glyph: "minimize", disabled: this.minimized, action: () => this.minimize() },
-            { label: "Ma&ximize", glyph: "maximize", disabled: this.maximized, action: () => this.toggle() },
+            { label: "Ma&ximize", glyph: "maximize", disabled: this.maximized || this.fixed, action: () => this.toggle() },
             "-",
             { label: "&Close", key: "Alt+F4", bold: true, glyph: "close", action: () => this.close() },
           ],

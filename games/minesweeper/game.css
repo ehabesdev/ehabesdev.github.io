@@ -1,0 +1,61 @@
+/* The measures come from https://github.com/ShizukuIchi/winXP (Copyright (c) 2019 Shizuku Yang, MIT License). */
+
+.mines main {
+  width: max-content;
+  padding: 5px;
+  border: solid #f5f5f5;
+  border-width: 3px 0 0 3px;
+  background: #c0c0c0;
+}
+
+.mines main.grey { filter: grayscale(1); }
+
+.mines header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 34px;
+  margin-bottom: 5px;
+  padding: 3px 5px 3px 4px;
+  border: 2px solid;
+  border-color: #808080 #f5f5f5 #f5f5f5 #808080;
+}
+
+.digits { display: flex; border: 1px solid; border-color: #808080 #fff #fff #808080; }
+.digits i { width: 13px; height: 23px; background: url("digits.png") calc(var(--picture) * -13px) 0; }
+
+.mines header button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid;
+  border-color: #f5f5f5 #808080 #808080 #f5f5f5;
+  outline: 1px solid #808080;
+  outline-offset: 0;
+}
+
+.mines header button::before { width: 17px; height: 17px; background: url("faces.png") calc(var(--picture) * -17px) 0; content: ""; }
+.mines header button:hover:active { border-width: 1px; border-color: #808080; }
+.mines header button:hover:active::before { background-position-x: 0; translate: 1px 1px; }
+
+.minefield {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 16px);
+  width: max-content;
+  border: 3px solid;
+  border-color: #808080 #f5f5f5 #f5f5f5 #808080;
+}
+
+/* the picture lies over the edges of the cell */
+.minefield i { position: relative; width: 16px; height: 16px; border: 2px solid; border-color: #f5f5f5 #808080 #808080 #f5f5f5; }
+.minefield i::before { position: absolute; inset: -2px; background: url("cells.png") calc(var(--picture, 0) * -16px) 0; content: ""; }
+.minefield :is(.open, .pressed) { border-width: 1px 0 0 1px; }
+.minefield :is(.open, .pressed)::before { inset: -1px 0 0 -1px; }
+
+.form .record { display: grid; gap: 11px; width: 160px; text-align: center; }
+.form .record input { width: 100%; }
+.form .best { display: grid; grid-template-columns: auto auto minmax(80px, auto); gap: 9px 16px; }
+.form .custom { display: grid; gap: 7px; }
+.form .custom label { justify-content: space-between; width: 116px; }
+.form:has(.best) footer { justify-content: space-between; }

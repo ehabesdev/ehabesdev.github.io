@@ -8,6 +8,7 @@ let asleep = null; // the screen that stand by has switched off
 /** Show one of the full screens: "boot", "welcome", "work" or "off". */
 function scene(name) {
   for (const part of document.querySelectorAll(".scene")) part.hidden = part.id !== name;
+  if (name === "work") active?.focus();
 }
 
 /**
@@ -29,6 +30,7 @@ async function loadPictures() {
   const sheets = await Promise.all([...document.styleSheets].map(async ({ href }) => [href, await (await fetch(href)).text()]));
   const pictures = sheets.flatMap(([href, text]) => [...text.matchAll(/url\("(\.\..+?)"\)/g)].map(([, path]) => new URL(path, href).href));
   for (const item of [...HOME.folder, ...LINKS]) pictures.push(picture(item, 32));
+  for (const game of GAMES) pictures.push(picture(game, 24));
   for (const icon of new Set(["folder", "unknown", ...Object.values(KINDS).map(([, icon]) => icon)])) pictures.push(picture({ icon }, 48));
   await Promise.allSettled([...new Set(pictures)].map((src) => Object.assign(new Image(), { src }).decode()));
 }
@@ -138,6 +140,7 @@ function ask(title, choices) {
   return new Promise((done) => {
     const finish = (answer) => {
       dialog.remove();
+      active?.focus();
       $("#screen").classList.remove("fading");
       done(answer);
     };
@@ -211,6 +214,9 @@ function wake() {
 $("#account").addEventListener("click", logOn);
 $("#shutdown").addEventListener("click", askTurnOff);
 addEventListener("pointerdown", wake);
-addEventListener("keydown", wake);
+addEventListener("keydown", (event) => {
+  if (!$("#off").hidden) event.preventDefault(); // the key does nothing else
+  wake();
+});
 
 boot();

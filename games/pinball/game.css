@@ -1,0 +1,10 @@
+/* That page draws a window of its own around the game. Only the game is to be seen. */
+.pinball div { position: relative; width: 600px; height: 434px; overflow: hidden; background: #000; }
+.pinball iframe { position: absolute; top: -33px; left: -9px; width: 618px; height: 500px; }
+
+/* A click into that page is not seen here. So it gets none as long as its window or a menu waits for one. */
+.window:not(.active) .pinball iframe,
+#screen:has(.menu, #startmenu:not([hidden]), #volume:not([hidden])) .pinball iframe { pointer-events: none; }
+
+.pinball p { display: flex; gap: 2px; margin: 0; padding: 2px 0 0; }
+.pinball span { flex: 1; padding: 2px 4px 3px; border: 1px solid; border-color: var(--grey) #fff #fff var(--grey); }

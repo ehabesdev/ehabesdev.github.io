@@ -1,0 +1,2 @@
+.doom { display: flex; flex-direction: column; height: 100%; }
+.doom iframe { flex: 1; min-height: 0; background: #000; }
