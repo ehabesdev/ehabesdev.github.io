@@ -68,7 +68,7 @@ function unpack(project, tree) {
     const item = { name: path.slice(cut + 1), parent };
     if (type === "tree") folders.set(path, Object.assign(item, { folder: [] }));
     else Object.assign(item, { project, path, size });
-    if (project.page && /^(?:docs\/)?index\.html$/.test(path)) item.page = project.page;
+    if (project.page && /^(?:docs\/|src\/ui\/)?index\.html$/.test(path)) item.page = project.page;
     parent.folder.push(item);
   }
   for (const { folder } of folders.values()) {

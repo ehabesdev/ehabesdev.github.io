@@ -10,7 +10,8 @@ const ACCOUNT = { name: "ehabesdev", picture: "img/user.png" };
 const DESKTOP = [
   { name: "TrueRepo", repo: "truerepo" },
   { name: "Overglaze", repo: "overglaze", page: "https://ehabesdev.github.io/overglaze/" },
-  { name: "Geçit", repo: "gecit", page: "https://ehabesdev.github.io/gecit/" },
+  { name: "Wayclear", repo: "wayclear", page: "https://ehabesdev.github.io/wayclear/" },
+  { name: "Will It Tile", repo: "will-it-tile", page: "https://ehabesdev.github.io/will-it-tile/" },
   { name: "Tabledit", repo: "tabledit", page: "https://ehabesdev.github.io/tabledit/" },
   { name: "Convoteka", page: "https://ehabesdev.github.io/convoteka/" },
   { name: "ContextDock", page: "https://ehabesdev.github.io/contextdock/" },

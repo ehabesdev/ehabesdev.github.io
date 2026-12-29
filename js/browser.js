@@ -23,6 +23,7 @@ function complete(html, repo, path) {
     const address = link.getAttribute("href");
     if (!address.startsWith("#")) link.href = new URL(address, `https://github.com/${OWNER}/${repo}/blob/HEAD/${folder}`);
   }
+  for (const source of page.querySelectorAll("picture > source")) source.remove(); // for dark pages, and this one is light
   for (const image of page.querySelectorAll("img[src]")) {
     image.src = new URL(image.getAttribute("src"), raw(repo, folder));
   }

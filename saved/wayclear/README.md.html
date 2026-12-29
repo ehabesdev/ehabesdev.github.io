@@ -1,0 +1,267 @@
+<div id="file" class="md" data-path="README.md"><article class="markdown-body entry-content container-lg" itemprop="text"><div align="center" dir="auto">
+<a target="_blank" rel="noopener noreferrer" href="assets/logo.svg"><img src="assets/logo.svg" width="104" alt="" style="max-width: 100%;"></a>
+<div class="markdown-heading" dir="auto"><h1 class="heading-element" dir="auto">Wayclear</h1><a id="user-content-wayclear" class="anchor" aria-label="Permalink: Wayclear" href="#wayclear"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><strong>Opens the sites your internet provider blocks.<br>Removes ads on the sites you choose.</strong></p>
+<p dir="auto">For Windows 10 and 11. Free, open source, no account.</p>
+<p dir="auto"><a href="https://github.com/ehabesdev/wayclear/releases/latest"><strong>Download</strong></a>  ·  <a href="https://ehabesdev.github.io/wayclear/" rel="nofollow">Project page</a>  ·  <a href="README.tr.md">Türkçe</a></p>
+<p dir="auto"><a href="https://hits.sh/github.com/ehabesdev/wayclear/" rel="nofollow"><img alt="Views of this page" src="https://camo.githubusercontent.com/2e31a502f366dd45eff4a7aec1dcc808ca9a34baa6b1317011c4b2a5993ec984/68747470733a2f2f686974732e73682f6769746875622e636f6d2f6568616265736465762f776179636c6561722e7376673f6c6162656c3d766965777326636f6c6f723d316637343830" data-canonical-src="https://hits.sh/github.com/ehabesdev/wayclear.svg?label=views&amp;color=1f7480" style="max-width: 100%;"></a></p>
+<themed-picture data-catalyst-inline="true"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/sites-dark.png">
+  <img src="docs/img/sites-light.png" width="860" alt="The Wayclear window with sample data. Each site on the list has a sentence next to it that says whether it works.">
+</picture></themed-picture>
+</div>
+<p dir="auto">Paste the address of a site that does not open, or pick a ready-made entry such as Instagram or X (Twitter). Wayclear finds a way past the block on its own and then tells you whether the site really works. Where you ask for it, it also removes the ads.</p>
+<p dir="auto">It is not a VPN. Your traffic goes straight to the site and not through a server abroad. That means no account and no data limit, but also that the site still sees your IP address.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What it does</h2><a id="user-content-what-it-does" class="anchor" aria-label="Permalink: What it does" href="#what-it-does"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ul dir="auto">
+<li><strong>Gets past blocks.</strong> Many providers read the name of a site in the first message of a connection and cut the connection if the name is on their list. Wayclear sends this message in pieces, so the filter cannot make out the name. It knows five ways of doing this, tries them until one works and remembers the result for each network. Addresses are looked up over an encrypted connection, so the answer cannot be replaced on the way.</li>
+<li><strong>Removes ads.</strong> Banners, pop-up windows, invisible layers that open a window when you click, and ads in embedded video players. The rules come from the lists of uBlock Origin, EasyList and AdGuard and are kept up to date.</li>
+<li><strong>Says what is wrong.</strong> When a site does not open, you see the reason: it has moved, its server is down, or it does not accept visitors from your country. If it has moved, one click takes over the new address. If the new name is nearly the same as the old one, Wayclear adds it to your list right away.</li>
+<li><strong>Leaves the rest alone.</strong> A site that is not on your list is passed on as it is, with its own certificate. Wayclear cannot see what is in it.</li>
+</ul>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Tested</h2><a id="user-content-tested" class="anchor" aria-label="Permalink: Tested" href="#tested"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">Measured on 29 December 2026 on a single internet connection in Turkey. The pages were tested in Microsoft Edge:</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Page or program</th>
+<th>Without Wayclear</th>
+<th>With Wayclear</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A blocked chat site</td>
+<td>does not open</td>
+<td>opens</td>
+</tr>
+<tr>
+<td>A blocked game site</td>
+<td>does not open</td>
+<td>opens</td>
+</tr>
+<tr>
+<td>The Windows program of the chat site</td>
+<td>stays on its update window</td>
+<td>updates itself and opens, with <strong>All programs</strong> on</td>
+</tr>
+<tr>
+<td>adblock-tester.com</td>
+<td>38 of 100 points</td>
+<td>96 of 100 points</td>
+</tr>
+<tr>
+<td>canyoublockit.com, standard test</td>
+<td>8 ads, 2 windows opened by clicks</td>
+<td>none</td>
+</tr>
+<tr>
+<td>canyoublockit.com, extreme test</td>
+<td>6 ad frames, 1 window opened by a click</td>
+<td>none</td>
+</tr>
+<tr>
+<td>A large news site</td>
+<td>303 requests, 4.9 s</td>
+<td>129 requests, 3.3 s</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Firefox gives the same results on the ad test pages. Other lines are filtered in other ways, so <a href="https://github.com/ehabesdev/wayclear/issues/new/choose">reports from your line</a> are welcome.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Installation</h2><a id="user-content-installation" class="anchor" aria-label="Permalink: Installation" href="#installation"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<ol dir="auto">
+<li>Download the installer (<code>Wayclear-Setup-….exe</code>) from the <a href="https://github.com/ehabesdev/wayclear/releases/latest">latest release</a> and run it. It is installed for your Windows account only and needs no administrator permission.</li>
+<li>Pick a ready-made entry such as Instagram, or paste the address of a site and press <strong>Add</strong>. With the first site, Wayclear turns itself on.</li>
+<li>If a site opens but its own program does not, switch on <strong>Cover all programs</strong> under Settings → <strong>All programs</strong>. Windows asks for administrator permission each time Wayclear is turned on.</li>
+<li>To remove ads on a site, open its row and switch on <strong>Remove ads</strong>. The first time, Wayclear asks you to install its certificate, and Windows asks you to confirm.</li>
+</ol>
+<div class="markdown-alert markdown-alert-note" dir="auto"><p class="markdown-alert-title" dir="auto"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p dir="auto">The installer is not signed, so Windows may show a blue SmartScreen warning. <strong>More info</strong> and then <strong>Run anyway</strong> continues. Download the file only from this page, and compare the output of <code>Get-FileHash .\Wayclear-Setup-*.exe</code> with the SHA-256 value in the release notes.</p>
+</div>
+<p dir="auto">Up to version 0.1, Wayclear was called Geçit. It takes over the list of the old program at the first start. Quit Geçit before you turn Wayclear on.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What it changes on your PC</h2><a id="user-content-what-it-changes-on-your-pc" class="anchor" aria-label="Permalink: What it changes on your PC" href="#what-it-changes-on-your-pc"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>What</th>
+<th>When</th>
+<th>How it goes back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Windows proxy setting "Use setup script"</td>
+<td>While Wayclear is on</td>
+<td>By itself, when you turn Wayclear off, quit it or uninstall it</td>
+</tr>
+<tr>
+<td>The certificate "Wayclear Local Root CA" in your Windows account</td>
+<td>Only after you agree, for removing ads</td>
+<td>Settings → Certificate → Remove, or by uninstalling</td>
+</tr>
+<tr>
+<td>The DNS server of your network adapter, a firewall rule for HTTP/3, and a scheduled task that undoes both</td>
+<td>Only with "All programs", which is off by default and asks for administrator permission</td>
+<td>By itself, when you turn Wayclear off or when Windows starts again</td>
+</tr>
+<tr>
+<td>The folder <code>%APPDATA%\wayclear</code> with your list, the settings and a log</td>
+<td>Always</td>
+<td>The uninstaller asks whether to delete it</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">If the PC is switched off or loses power while Wayclear is on, Windows gets its DNS server back when it starts, and Wayclear puts the proxy setting back the next time you open it. Until then your browser connects directly. To do it by hand, open Windows Settings → Network &amp; internet → Proxy and switch off <strong>Use setup script</strong>, and set the DNS server of the adapter back to automatic.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">What happens to a connection</h2><a id="user-content-what-happens-to-a-connection" class="anchor" aria-label="Permalink: What happens to a connection" href="#what-happens-to-a-connection"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>The site is</th>
+<th>Wayclear</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>on your list, with <strong>Get past the block</strong></td>
+<td>sends the first message in pieces. The content stays encrypted and unread.</td>
+</tr>
+<tr>
+<td>on your list, with <strong>Remove ads</strong></td>
+<td>opens the page on your PC, removes the ads and passes it on to the browser.</td>
+</tr>
+<tr>
+<td>not on your list</td>
+<td>passes the connection on unread. If connections are cut or held back on the way, the ways past a block are used here as well. You can switch this off.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">Browsers and most programs find Wayclear through the Windows proxy setting. For programs that ignore it there is Settings → <strong>All programs</strong>: Wayclear then answers address lookups itself, and for a site that is cut on your line it names an address on your own PC (127.87.65.89). The connection of the program arrives there and takes the same way past the block, with the certificate of the site itself.</p>
+<div class="markdown-heading" dir="auto"><h3 class="heading-element" dir="auto">The certificate</h3><a id="user-content-the-certificate" class="anchor" aria-label="Permalink: The certificate" href="#the-certificate"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">A page is encrypted between the site and your browser. To take ads out of it, Wayclear has to open the page on your PC and pass it on with a certificate of its own, which Windows trusts only after you agree. Opening blocked sites does not need it.</p>
+<ul dir="auto">
+<li>It is created on your PC and is different on every PC. Its key is encrypted with your Windows account and never leaves the PC.</li>
+<li>It is used only for sites on your list with ad removal switched on, for the video players embedded in them, and for ad servers while such a page is open.</li>
+<li>Wayclear checks the real certificate of the site first. If it is not valid, you get a warning and not the page.</li>
+<li>Addresses under Settings → <strong>Left alone</strong> are never opened, whatever else is set. Banks belong there.</li>
+</ul>
+<p dir="auto">If you only want fewer ads in one browser, an extension such as <a href="https://github.com/gorhill/uBlock">uBlock Origin</a> does that without a certificate.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">When it does not help</h2><a id="user-content-when-it-does-not-help" class="anchor" aria-label="Permalink: When it does not help" href="#when-it-does-not-help"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>What you notice</th>
+<th>Why</th>
+<th>What you can do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The site opens, but voice calls or a game do not connect</td>
+<td>They use UDP, which does not pass through Wayclear</td>
+<td>This needs a VPN</td>
+</tr>
+<tr>
+<td>The site opens in the browser, but its program does not open, or stays on its update window</td>
+<td>The program ignores the Windows proxy setting</td>
+<td>Switch on Settings → <strong>All programs</strong>. A program with a proxy setting of its own can also use SOCKS5 <code>127.0.0.1</code>, port <code>1080</code></td>
+</tr>
+<tr>
+<td>A site stays on "No answer"</td>
+<td>The address of its server is blocked completely</td>
+<td>Add a proxy of your own in Settings → Your proxies and choose it under "Advanced" of the site</td>
+</tr>
+<tr>
+<td>Nothing goes through Wayclear any more</td>
+<td>A VPN or a security program has taken over the proxy setting</td>
+<td>Press <strong>Take it back</strong> in Wayclear, or quit the other program</td>
+</tr>
+<tr>
+<td>A few ads stay</td>
+<td>The lists do not know them yet</td>
+<td>Hide them under "Advanced" of the site</td>
+</tr>
+<tr>
+<td>A blocked site does not open with any of the five ways</td>
+<td>The filter on your line works differently</td>
+<td><a href="https://github.com/ehabesdev/wayclear/issues">Open an issue</a> with the technical log from the Activity page</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Privacy</h2><a id="user-content-privacy" class="anchor" aria-label="Permalink: Privacy" href="#privacy"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">There is no account, no telemetry and no server of ours. On its own, Wayclear contacts only</p>
+<ul dir="auto">
+<li>the address lookup service you choose: Cloudflare, and Google if Cloudflare does not answer,</li>
+<li>the publishers of the ad lists,</li>
+<li>the sites on your list, every six hours, to notice when one has moved. This can be switched off.</li>
+</ul>
+<p dir="auto">The log stays on your PC and is deleted after 14 days. Wayclear does not look for new versions by itself; they appear on the <a href="https://github.com/ehabesdev/wayclear/releases">releases page</a>.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Building it yourself</h2><a id="user-content-building-it-yourself" class="anchor" aria-label="Permalink: Building it yourself" href="#building-it-yourself"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto">You need <a href="https://nodejs.org" rel="nofollow">Node.js</a> 22.12 or newer and Windows 10 or 11.</p>
+<div class="highlight highlight-source-powershell notranslate position-relative overflow-auto" dir="auto" data-snippet-clipboard-copy-content="git clone https://github.com/ehabesdev/wayclear.git
+cd wayclear
+npm install
+npm start"><pre>git clone https:<span class="pl-k">//</span><span class="pl-c1">github.com</span><span class="pl-k">/</span>ehabesdev<span class="pl-k">/</span>wayclear.git
+cd wayclear
+npm install
+npm start</pre></div>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm run preview</code></td>
+<td>Opens the window with sample data, without touching Windows</td>
+</tr>
+<tr>
+<td><code>npm test</code></td>
+<td>Tests the engine</td>
+</tr>
+<tr>
+<td><code>npm run test:browser</code></td>
+<td>Tests ad removal in a real browser, and the window</td>
+</tr>
+<tr>
+<td><code>npm run dist</code></td>
+<td>Builds the installer in <code>dist</code></td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">There are 180 automatic tests. They run against local servers and in a real Chromium, and they do not touch the Windows settings of the PC they run on.</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/main/proxy</code></td>
+<td>The local proxy: ways past a block, certificates, page cleaning</td>
+</tr>
+<tr>
+<td><code>src/main/rules</code></td>
+<td>Filter lists, ready-made entries, time rules</td>
+</tr>
+<tr>
+<td><code>src/main/dns</code>, <code>src/main/net</code></td>
+<td>Encrypted address lookup, checks of the sites</td>
+</tr>
+<tr>
+<td><code>src/main/system</code></td>
+<td>Everything that changes a Windows setting</td>
+</tr>
+<tr>
+<td><code>src/renderer</code></td>
+<td>The window</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p dir="auto">The comments in the code are in Turkish.</p>
+<div class="markdown-heading" dir="auto"><h2 class="heading-element" dir="auto">Licence</h2><a id="user-content-licence" class="anchor" aria-label="Permalink: Licence" href="#licence"><svg data-component="Octicon" class="octicon octicon-link" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z"></path></svg></a></div>
+<p dir="auto"><a href="LICENSE">MIT</a>. Ad removal uses <a href="https://github.com/ghostery/adblocker">Ghostery's adblocker</a> (MPL 2.0), the typeface is <a href="https://github.com/schibsted/schibsted-grotesk">Schibsted Grotesk</a> (OFL), and the window runs on <a href="https://www.electronjs.org" rel="nofollow">Electron</a>. The ad lists belong to their authors. They are not part of this repository; the program downloads them.</p>
+<p dir="auto">You are responsible for using Wayclear within the laws of your country.</p>
+</article></div>
